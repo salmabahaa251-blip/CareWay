@@ -10,7 +10,7 @@
     function esc(v) { return window.DCCards ? window.DCCards.esc(v) : String(v == null ? '' : v); }
 
     function cardFor(doc) {
-        var profileHref = 'doctor-profile.html?id=' + encodeURIComponent(doc._id);
+        var profileHref = '/HTML/doctor-profile.html?id=' + encodeURIComponent(doc._id);
         var bookHref = 'booking.html?clinic=' + encodeURIComponent(doc.clinicId || '') +
             '&doctorId=' + encodeURIComponent(doc._id);
         return '<div class="cw-carousel__item">' +
