@@ -80,7 +80,7 @@
     }
 
     function clinicCard(c) {
-        var href = 'clinic-profile.html?id=' + encodeURIComponent(c._id);
+        var href = '/HTML/clinic-profile.html?id=' + encodeURIComponent(c._id);
         var n = Number(c.doctorsCount) || 0;
         var meta = (c.address ? '<i class="bi bi-geo-alt"></i> ' + esc(c.address) : '') +
             (n ? ' · <span ' + bi(n + ' أطباء', n + ' doctors') + '</span>' : '');

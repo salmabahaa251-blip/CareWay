@@ -90,7 +90,7 @@
         if (r.status === 'rejected' && info.role !== 'doctor') {
             var k2 = 'dc_seen_' + r._id;
             if (localStorage.getItem(k2)) return;
-            var again = r.clinicId ? ' <a class="alert-link" href="clinic-profile.html?id=' + esc(r.clinicId) + '">' + dsT('قدّم تاني', 'Apply again') + '</a>' : '';
+            var again = r.clinicId ? ' <a class="alert-link" href="/HTML/clinic-profile.html?id=' + esc(r.clinicId) + '">' + dsT('قدّم تاني', 'Apply again') + '</a>' : '';
             return mount(
                 clinic + dsT(' رفضت طلبك', ' rejected your request') + (r.rejectionReason ? ': ' + esc(r.rejectionReason) : '') +
                 dsT('. حسابك فضل حساب مريض عادي.', '. Your account stays a patient account.') + again,

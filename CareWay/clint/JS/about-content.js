@@ -63,7 +63,7 @@
             host.innerHTML = list.map(function(c) {
                 var spec = window.CWI18n ? CWI18n.spec(c.specialization) : (c.specialization || '');
                 return '<div class="col-6 col-md-4 col-lg-2">' +
-                    '<a class="ah-partner-card p-3 shadow-sm rounded bg-white d-block text-decoration-none h-100" href="clinic-profile.html?id=' + encodeURIComponent(c._id) + '">' +
+                    '<a class="ah-partner-card p-3 shadow-sm rounded bg-white d-block text-decoration-none h-100" href="/HTML/clinic-profile.html?id=' + encodeURIComponent(c._id) + '">' +
                     '<i class="fas fa-house-medical text-primary fs-1 mb-2" aria-hidden="true"></i>' +
                     '<p class="mb-1 fw-semibold">' + esc(c.name) + '</p>' +
                     '<span class="small text-muted">' + esc(spec) + '</span>' +

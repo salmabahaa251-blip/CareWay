@@ -142,7 +142,7 @@
         panel.addEventListener('click', onClick);
         var id = user.id || user._id;
         if (id) {
-            var url = new URL('clinic-profile.html?id=' + id, location.href).href;
+            var url = new URL('/HTML/clinic-profile.html?id=' + id, location.href).href;
             var a = document.getElementById('crLink');
             a.href = url;
             a.textContent = url;

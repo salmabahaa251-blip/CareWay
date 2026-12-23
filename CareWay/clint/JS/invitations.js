@@ -151,7 +151,7 @@
                 var c = i.clinic || {};
                 var pending = i.status === 'pending';
                 return '<div class="pr-card">' +
-                    '<div class="pr-card__head"><a class="pr-card__name" href="clinic-profile.html?id=' + esc(c._id) + '">' + esc(c.name) + '</a>' +
+                    '<div class="pr-card__head"><a class="pr-card__name" href="/HTML/clinic-profile.html?id=' + esc(c._id) + '">' + esc(c.name) + '</a>' +
                     '<span class="pr-status pr-status--' + esc(i.status) + '">' + esc(STATUS_AR[i.status] || i.status) + '</span></div>' +
                     (c.address ? '<div class="small text-muted"><i class="bi bi-geo-alt"></i> ' + esc(c.address) + '</div>' : '') +
                     (i.message ? '<p class="pr-message">' + esc(i.message) + '</p>' : '') +
