@@ -1,0 +1,451 @@
+/* ============================================================================
+   polish.css — طبقة اللمسات الأخيرة (بتتحمّل بعد كل حاجة)
+   ----------------------------------------------------------------------------
+   الغرض: شكل أهدى وأوضح، من غير ما نلمس هوية الموقع (تيل + نعناعي + مرجاني).
+   كل اللي هنا مبني على نفس متغيرات design-system.css، فالفورم والدارك ماشيين معاه.
+
+   اللي بيتظبط هنا:
+   1) إيقاع المسافات وأحجام العناوين (كل الصفحات بنفس النفس)
+   2) الهيرو: طبقة أغمق + صورة أهدى + زر تاني واضح
+   3) رأس كل قسم: شكل واحد (عنوان + وصف) في كل الصفحات
+   4) الكروت: نفس الحواف والظل والهوفر، وصور بنسبة واحدة
+   5) كروت التخصصات: زر هادي بدل زر مليان في كل كارت
+   6) صفحة الخدمات: شبكة بتتملي صح (مفيش فراغ) وعدّاد مرتب
+   7) زر الشات: لون الموقع، أصغر، من غير نبض مستمر
+   8) التنبيه العائم: تحت النافبار مش فوقه
+   9) الدارك مود: صور وصناديق أهدى
+   10) الموبايل: نافبار وهيرو وكروت أريح
+   ========================================================================= */
+
+:root {
+  --cw-nav-h: 72px;
+  --cw-section-y: clamp(36px, 4.4vw, 62px);
+  --cw-card-radius: 16px;
+  --cw-card-pad: clamp(18px, 2.2vw, 26px);
+}
+
+/* ── 1) الأساسيات: خط أوضح وإيقاع واحد ──────────────────────────────────── */
+body {
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.react-page h1,
+.react-page h2,
+.react-page h3,
+.react-page h4 {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.react-page h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+}
+
+.react-page p {
+  text-wrap: pretty;
+}
+
+/* الأقسام: نفس المسافة فوق وتحت في كل صفحة */
+.react-page section.py-5 {
+  padding-block: var(--cw-section-y) !important;
+}
+
+.react-page .container {
+  width: min(100% - 32px, 1180px);
+}
+
+/* ── 2) الهيرو ───────────────────────────────────────────────────────────── */
+.react-page .ba-hero {
+  min-height: clamp(460px, 68vh, 640px);
+  padding-block: clamp(72px, 9vh, 104px) clamp(44px, 6vh, 68px);
+}
+
+/* صورة أهدى: أقل تشبّع، وتغميق بسيط، وضباب خفيف يخلي النص مقروء */
+.react-page .ba-hero .ba-hero-slide {
+  filter: saturate(0.72) contrast(0.96) brightness(0.92) blur(1.5px);
+  transform: scale(1.03);
+}
+
+.react-page .ba-hero::before,
+.react-page .ba-hero::after {
+  background: linear-gradient(
+    180deg,
+    rgb(5 38 38 / 62%) 0%,
+    rgb(5 42 41 / 74%) 46%,
+    rgb(4 34 34 / 88%) 100%
+  ) !important;
+}
+
+.react-page .ba-hero__eyebrow {
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 34%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(6px);
+}
+
+.react-page .ba-hero .hero-title {
+  margin-block: 16px 12px;
+  font-size: clamp(1.95rem, 4.2vw, 3rem);
+  font-weight: 800;
+  text-shadow: 0 2px 24px rgb(3 28 27 / 42%);
+}
+
+.react-page .ba-hero .hero-subtitle {
+  max-width: 46ch;
+  color: rgb(255 255 255 / 90%) !important;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.85;
+}
+
+.react-page .ba-hero__actions {
+  gap: 12px;
+  margin-block-start: 26px;
+}
+
+/* الزر الأساسي في الهيرو: أبيض واضح */
+.react-page .ba-hero .btn-primary {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: var(--dark-teal) !important;
+  box-shadow: 0 10px 24px rgb(3 28 27 / 22%);
+}
+
+.react-page .ba-hero .btn-primary:hover {
+  background: #e9f7f3 !important;
+  border-color: #e9f7f3 !important;
+}
+
+/* الزر التاني: كان شبه مش باين — بقى إطار واضح */
+.react-page .ba-hero .btn-outline-light {
+  border-color: rgb(255 255 255 / 62%) !important;
+  background: rgb(255 255 255 / 8%) !important;
+  color: #fff !important;
+  backdrop-filter: blur(4px);
+}
+
+.react-page .ba-hero .btn-outline-light:hover {
+  background: rgb(255 255 255 / 20%) !important;
+  border-color: #fff !important;
+}
+
+.react-page .ba-hero__indicator {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  background: rgb(255 255 255 / 42%);
+}
+
+.react-page .ba-hero__indicator.is-active {
+  width: 26px;
+  background: #fff;
+}
+
+/* ── 3) رأس القسم: شكل واحد في كل صفحة ──────────────────────────────────── */
+.cw-section-head,
+.react-page .ba-specialties > .container > h2,
+.react-page .ba-who > .container > h2,
+.react-page .ba-benefits > .container > h2 {
+  text-align: center;
+}
+
+.cw-section-head h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  color: var(--clinic-ink);
+}
+
+.cw-section-head p {
+  max-width: 60ch;
+  margin-inline: auto;
+  color: var(--clinic-muted) !important;
+  font-size: 0.98rem;
+}
+
+/* عنوان «تقدر تحجز في إيه؟» كان على اليمين لوحده — بقى زي الباقي */
+.react-page .ba-who > .container > h2,
+.react-page .ba-benefits > .container > h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-block-end: clamp(20px, 3vw, 34px);
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  color: var(--clinic-ink) !important;
+}
+
+.react-page .ba-who > .container > h2 i,
+.react-page .ba-benefits > .container > h2 i {
+  display: none; /* الأيقونة الصغيرة كانت بتلخبط العنوان */
+}
+
+.react-page .ba-benefits > .container > hr {
+  display: none; /* الخط الفاصل قبل العنوان مش محتاجينه */
+}
+
+/* ── 4) الكروت ───────────────────────────────────────────────────────────── */
+.react-page .card {
+  border: 1px solid var(--clinic-line) !important;
+  border-radius: var(--cw-card-radius) !important;
+  background: var(--clinic-surface) !important;
+  box-shadow: var(--cw-shadow-1) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.react-page .card:hover {
+  transform: translateY(-3px);
+  border-color: var(--clinic-line-strong) !important;
+  box-shadow: var(--cw-shadow-2) !important;
+}
+
+.react-page .card-body {
+  padding: var(--cw-card-pad);
+}
+
+/* صور الكروت: نسبة واحدة وطبقة تيل خفيفة تخلي الألوان أهدى */
+.react-page .card-img-top,
+.react-page .cw-card__media img,
+.react-page .dc-card__media img {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  object-fit: cover;
+}
+
+.react-page .card-img-top {
+  border-start-start-radius: var(--cw-card-radius);
+  border-start-end-radius: var(--cw-card-radius);
+  filter: saturate(0.78) contrast(0.98);
+}
+
+/* ── 5) كروت التخصصات: زر هادي بدل زر مليان في كل كارت ──────────────────── */
+.react-page .view-clinics-btn {
+  width: 100%;
+  background: transparent !important;
+  border-color: var(--clinic-line-strong) !important;
+  color: var(--clinic-primary) !important;
+  font-weight: 700;
+}
+
+.react-page .view-clinics-btn:hover {
+  background: var(--clinic-tint) !important;
+  border-color: var(--clinic-primary) !important;
+  color: var(--dark-teal) !important;
+}
+
+.react-page .sp-icon {
+  width: 52px !important;
+  height: 52px !important;
+  background: var(--clinic-tint) !important;
+  color: var(--clinic-primary) !important;
+}
+
+.react-page .sp-count {
+  color: var(--clinic-muted);
+  font-size: 0.86rem;
+}
+
+/* ── 6) صفحة الخدمات: شبكة بتتملي صح ─────────────────────────────────────── */
+.react-page .dc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin: 0;
+}
+
+.react-page .dc-grid > [class*='col-'] {
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+
+.react-page .svc-section {
+  margin-block-end: clamp(36px, 4vw, 56px);
+}
+
+.react-page .svc-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-block-end: 18px;
+  padding-block-end: 12px;
+  border-bottom: 1px solid var(--clinic-line);
+}
+
+.react-page .svc-section__head h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+}
+
+.react-page .svc-count {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--clinic-tint);
+  color: var(--clinic-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.react-page .svc-hero {
+  margin-bottom: 1.75rem;
+  border-end-start-radius: 24px;
+  border-end-end-radius: 24px;
+  background: linear-gradient(140deg, var(--dark-teal), var(--primary-teal) 62%, #2aa79c);
+}
+
+/* ── 7) زر الشات: لون الموقع، أصغر، من غير نبض مستمر ────────────────────── */
+#ecBtn {
+  width: 54px !important;
+  height: 54px !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  background: linear-gradient(140deg, var(--primary-teal), #1f9c93) !important;
+  box-shadow: 0 8px 22px rgb(7 91 89 / 26%) !important;
+}
+
+#ecBtn::after {
+  display: none !important; /* النبض المستمر كان بيلفت النظر على الفاضي */
+}
+
+#ecBtn:hover {
+  transform: translateY(-2px) !important;
+}
+
+#ecPanel {
+  border-radius: 16px !important;
+  border: 1px solid var(--clinic-line) !important;
+}
+
+@media (max-width: 575.98px) {
+  #ecBtn {
+    width: 50px !important;
+    height: 50px !important;
+    right: 14px !important;
+    bottom: 14px !important;
+  }
+}
+
+/* ── 8) التنبيه العائم: تحت النافبار مش فوقه ────────────────────────────── */
+.custom-alert {
+  inset-block-start: calc(var(--cw-nav-h) + 14px) !important;
+  inset-inline-end: 16px !important;
+  z-index: 1040 !important; /* أقل من النافبار عشان مايغطّيهوش */
+  border-radius: 12px;
+  box-shadow: var(--cw-shadow-2);
+}
+
+/* ── 9) الدارك مود ──────────────────────────────────────────────────────── */
+body.dark .react-page .card {
+  background: var(--clinic-surface) !important;
+  border-color: var(--clinic-line) !important;
+}
+
+body.dark .react-page .card-img-top,
+body.dark .react-page .cw-card__media img,
+body.dark .react-page .dc-card__media img {
+  /* في الدارك بنغمّق شوية بس من غير ما نسحب التشبّع، عشان التيل يفضل تيل */
+  filter: brightness(0.72) saturate(0.85);
+}
+
+body.dark .react-page .ba-hero::before,
+body.dark .react-page .ba-hero::after {
+  background: linear-gradient(
+    180deg,
+    rgb(3 22 22 / 72%) 0%,
+    rgb(3 26 25 / 82%) 50%,
+    rgb(2 18 18 / 92%) 100%
+  ) !important;
+}
+
+body.dark .react-page .svc-count {
+  background: var(--clinic-tint);
+  color: var(--clinic-ink);
+}
+
+/* ── 10) الموبايل ───────────────────────────────────────────────────────── */
+@media (max-width: 767.98px) {
+  .react-page .ba-hero {
+    min-height: 480px;
+    padding-block: 84px 48px;
+  }
+
+  .react-page .ba-hero .hero-title {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+  }
+
+  .react-page .ba-hero__actions .btn {
+    width: 100%;
+  }
+
+  .react-page .cw-section-head p,
+  .cw-section-head p {
+    font-size: 0.94rem;
+  }
+
+  .react-page .svc-section__head {
+    align-items: center;
+  }
+}
+
+/* ── 11) إتاحة: تركيز واضح + احترام تقليل الحركة ───────────────────────── */
+.react-page a:focus-visible,
+.react-page button:focus-visible,
+.react-page input:focus-visible,
+.react-page select:focus-visible,
+.react-page textarea:focus-visible {
+  outline: 3px solid rgb(8 127 121 / 45%);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-page .card,
+  #ecBtn {
+    transition: none !important;
+  }
+}
+
+/* ── 12) لوحة الملف الشخصي: صفوف أقرب لبعضها والمحتوى مايبقاش فاضي ───────── */
+.profile-dashboard .card .row > [class*='col-'] {
+  margin-block-end: 10px !important;
+}
+
+.profile-dashboard .card .row > [class*='col-'] label {
+  margin-block-end: 2px;
+  color: var(--clinic-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.profile-dashboard .card .row > [class*='col-'] p {
+  margin-block-end: 0;
+  color: var(--clinic-ink);
+  font-weight: 600;
+}
+
+.profile-dashboard .sidebar {
+  border-radius: 16px;
+}
+
+/* ── 13) شريط الأرقام: النص التوضيحي كان غامق على خلفية تيل ──────────────── */
+.react-page .ba-stats-subtitle,
+.react-page .ba-stats-title {
+  color: #fff !important;
+}
+
+.react-page .ba-stats-subtitle {
+  color: rgb(255 255 255 / 82%) !important;
+  font-size: 0.98rem;
+}
+
+.react-page .ba-stat-card .ba-stat-label,
+.react-page .ba-stat-label {
+  color: var(--clinic-ink);
+}

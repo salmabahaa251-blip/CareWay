@@ -1,0 +1,3261 @@
+/* ============================================================================
+   design-system.css — النظام البصري الموحّد (Care Way)
+   ----------------------------------------------------------------------------
+   الملف ده هو الطبقة الأخيرة اللي بتتحمّل بعد كل ستايل الصفحات، فهو المرجع
+   النهائي للشكل: ألوان، خطوط، مقاسات، مسافات، كاردات، زراير، حقول، شارات،
+   عناوين أقسام، وحالة فاضية. أي ستايل قديم في CSS/style.css أو في ستايل
+   الصفحة نفسه بيتغلّب من هنا، فالموقع كله بيطلع بشكل واحد.
+
+   القاعدة: الهوية زي ما هي (تيل + نعناعي + مرجاني)، بس بمقاس واحد في كل صفحة.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+/* ── 1) المتغيرات ────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light;
+
+  /* الألوان */
+  --primary-teal: #087f79;
+  --light-teal: #65c5b7;
+  --extra-light-teal: #dff3ee;
+  --dark-teal: #075b59;
+  --teal-white: #f5faf8;
+  --teal-text: #173b3a;
+  --mint-white: #f5faf8;
+  --mint-text: #173b3a;
+
+  --clinic-ink: #173b3a;
+  /* أغمق من الأول شوية: كان 4.35:1 على الأبيض، ودلوقتي 6:1 (AA) */
+  --clinic-muted: #4f6863;
+  --clinic-primary: #087f79;
+  --clinic-accent: #d96c4f;
+  --clinic-surface: #ffffff;
+  --clinic-canvas: #f5faf8;
+  --clinic-line: #dce9e4;
+  --clinic-line-strong: #c3d9d3;
+  --clinic-tint: #eef7f4;
+
+  /* ألوان الحالات (نفس الدرجة في كل الصفحات) */
+  --cw-ok: #2c8b61;
+  --cw-ok-bg: #e6f4ec;
+  --cw-warn: #b45309;
+  --cw-warn-bg: #fdf3e3;
+  --cw-danger: #be3d4a;
+  --cw-danger-bg: #fbeaec;
+  --cw-info: #1d5c9e;
+  --cw-info-bg: #e8f1fb;
+  --cw-star: #e9a13b;
+
+  /* الخط */
+  --cw-font: 'Tajawal', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+
+  /* المقاسات */
+  --cw-r-xs: 6px;
+  --cw-r-sm: 8px;
+  --cw-r: 12px;
+  --cw-r-lg: 16px;
+  --cw-r-pill: 999px;
+  --cw-control-h: 46px;
+  --cw-container: 1240px;
+
+  /* الظلال */
+  --cw-shadow-1: 0 1px 2px rgb(23 59 58 / 5%), 0 8px 24px rgb(23 59 58 / 6%);
+  --cw-shadow-2: 0 14px 34px rgb(23 59 58 / 10%);
+  --cw-shadow-3: 0 24px 54px rgb(7 91 89 / 18%);
+  --cw-focus: 0 0 0 4px rgb(8 127 121 / 16%);
+  --cw-ring-danger: 0 0 0 4px rgb(190 61 74 / 14%);
+
+  /* Bootstrap */
+  --bs-primary: #087f79;
+  --bs-primary-rgb: 8, 127, 121;
+  --bs-link-color: #087f79;
+  --bs-link-hover-color: #075b59;
+  --bs-body-font-family: var(--cw-font);
+  --bs-body-color: var(--clinic-ink);
+  --bs-body-bg: var(--clinic-canvas);
+  --bs-heading-color: var(--clinic-ink);
+  --bs-border-color: var(--clinic-line);
+}
+
+body.dark {
+  color-scheme: dark;
+  --clinic-ink: #e4f1ec;
+  --clinic-muted: #a8beb6;
+  --clinic-primary: #58c3b4;
+  --clinic-accent: #f09a7d;
+  --clinic-surface: #17302f;
+  --clinic-canvas: #0e2221;
+  --clinic-line: #2e4a46;
+  --clinic-line-strong: #3d5c57;
+  --clinic-tint: #1c3a37;
+
+  --cw-ok: #7fd6a6;
+  --cw-ok-bg: #16352a;
+  --cw-warn: #f3c179;
+  --cw-warn-bg: #3a2c17;
+  --cw-danger: #f19aa4;
+  --cw-danger-bg: #3a1f23;
+  --cw-info: #9cc7f5;
+  --cw-info-bg: #16293d;
+  --cw-star: #f0b45f;
+
+  --extra-light-teal: #264744;
+  --teal-white: #0e2221;
+  --teal-text: #e4f1ec;
+  --mint-white: #0e2221;
+  --mint-text: #e4f1ec;
+  --dark-teal: #0a3f3d;
+
+  --cw-shadow-1: 0 1px 2px rgb(0 0 0 / 22%), 0 8px 24px rgb(0 0 0 / 26%);
+  --cw-shadow-2: 0 14px 34px rgb(0 0 0 / 34%);
+  --cw-shadow-3: 0 24px 54px rgb(0 0 0 / 42%);
+
+  --bs-body-color: #e4f1ec;
+  --bs-body-bg: #0e2221;
+  --bs-heading-color: #e4f1ec;
+  --bs-link-color: #82d3c6;
+  --bs-link-hover-color: #b0e8de;
+  --bs-border-color: #2e4a46;
+}
+
+/* ── 2) الأساسيات: الخط والأحجام ─────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--cw-font) !important;
+}
+
+body {
+  background: var(--clinic-canvas) !important;
+  color: var(--clinic-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+/* style.css فيها قاعدة عامة span { color: #89dcd8 } كانت بتلوّن نصوص كتير
+   من غير ما حد يقصد — بنرجّع النص للونه الطبيعي، واللون بيتحدد بالكلاس. */
+span,
+b,
+strong,
+small,
+em,
+i.fa-solid,
+i.fa-regular {
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--clinic-ink);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0;
+  margin-block-end: 0.6em;
+}
+
+h1, .h1 { font-size: clamp(1.85rem, 1.2rem + 2.2vw, 2.5rem); }
+h2, .h2 { font-size: clamp(1.45rem, 1.15rem + 1vw, 1.8rem); }
+h3, .h3 { font-size: 1.3rem; }
+h4, .h4 { font-size: 1.12rem; }
+h5, .h5 { font-size: 1rem; }
+h6, .h6 { font-size: 0.94rem; }
+
+p { margin-block-end: 1rem; }
+p:last-child { margin-block-end: 0; }
+
+a {
+  color: var(--clinic-primary);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--dark-teal); }
+
+body.dark a:hover { color: #b0e8de; }
+
+.text-muted,
+.text-secondary {
+  color: var(--clinic-muted) !important;
+}
+
+.text-primary,
+.text-success { color: var(--clinic-primary) !important; }
+
+.text-danger { color: var(--cw-danger) !important; }
+
+.bg-primary,
+.bg-success { background-color: var(--clinic-primary) !important; }
+
+hr {
+  border: 0;
+  border-block-start: 1px solid var(--clinic-line);
+  opacity: 1;
+}
+
+::selection {
+  background: var(--extra-light-teal);
+  color: var(--dark-teal);
+}
+
+/* أرقام وتواريخ لاتينية زي باقي الموقع، والأسماء العربية بتتقرأ صح */
+bdi, .cw-num {
+  unicode-bidi: isolate;
+}
+
+/* ── 3) الحاوية والمسافات ───────────────────────────────────────────────── */
+
+.container,
+.container-lg,
+.container-xl,
+.container-fluid {
+  width: 100%;
+}
+
+.container,
+.container-lg,
+.container-xl {
+  max-width: var(--cw-container);
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+
+main,
+.react-page {
+  color: var(--clinic-ink);
+}
+
+.cw-section {
+  padding-block: clamp(36px, 5vw, 64px);
+}
+
+/* ── 4) الكارد الموحّد ──────────────────────────────────────────────────── */
+
+/* كل حاجة في الموقع بتلبس نفس الكارد: نفس الحد، نفس الدوران، نفس الظل. */
+.react-page .card,
+.react-page .cw-card,
+.react-page .ah-vision-card,
+.react-page .ah-partner-card,
+.react-page .ba-card,
+.react-page .ba-tip-card,
+.react-page .ba-stat-card,
+.react-page .test-card,
+.react-page .dp-card,
+.react-page .dp-stat-card,
+.react-page .dp-schedule-card,
+.react-page .dp-message-card,
+.react-page .notification-card,
+.react-page .bk-card,
+.react-page .bk-partners,
+.react-page .pr-card,
+.react-page .tc-card,
+.react-page .rad-card,
+.react-page .ad-stat,
+.react-page .booking-card,
+.react-page .custom-glass-card {
+  background: var(--clinic-surface) !important;
+  border: 1px solid var(--clinic-line) !important;
+  border-radius: var(--cw-r) !important;
+  box-shadow: var(--cw-shadow-1) !important;
+  color: var(--clinic-ink);
+  animation: none !important;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.react-page .card-body {
+  padding: clamp(18px, 2.4vw, 26px);
+}
+
+/* الكارد اللي بيتضغط عليه (لينك أو زرار) بيعلى شوية — بحركة واحدة في الموقع */
+.react-page .card:hover,
+.react-page .ah-dr-card:hover {
+  box-shadow: var(--cw-shadow-2) !important;
+}
+
+.react-page .ah-dr-card:hover,
+.react-page .dp-card:hover,
+.react-page .tc-card:hover,
+.react-page .ah-vision-card:hover {
+  transform: translateY(-3px);
+}
+
+/* الكاردات اللي جواها فورم أو محتوى طويل مش بتتحرك */
+.react-page .dp-message-card:hover,
+.react-page .bk-card:hover,
+.react-page .pr-card:hover,
+.react-page .notification-card:hover,
+.react-page .booking-card:hover,
+.react-page .card.p-4:hover,
+.react-page .card.p-5:hover {
+  transform: none;
+}
+
+/* عنوان جوه الكارد */
+.react-page .card h1,
+.react-page .card h2,
+.react-page .card h3,
+.react-page .card h4,
+.react-page .card h5,
+.react-page .card h6,
+.react-page .dp-card-title,
+.react-page .ah-vision-card h5,
+.react-page .tc-card h6 {
+  color: var(--clinic-ink);
+}
+
+.react-page .card p,
+.react-page .card li {
+  color: inherit;
+}
+
+/* كاردات الأقسام اللي فيها عنوان + شبكة كروت (زي أطباء العيادة والشراكات) */
+.react-page .dp-card {
+  padding: clamp(20px, 2.6vw, 30px);
+}
+
+.react-page .dp-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 0.35em;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: 800;
+}
+
+.react-page .dp-card > .text-muted,
+.react-page .dp-card-title + .text-muted {
+  color: var(--clinic-muted);
+  font-size: 0.95rem;
+}
+
+/* صورة الكارد: نفس المقاس في كل الصفحات (مش صورة بحجمها الطبيعي) */
+.react-page .card-img-top {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.react-page .card-body > h5,
+.react-page .card-body > h6 {
+  color: var(--clinic-ink);
+  font-weight: 800;
+}
+
+/* ── 5) كارد الجهة/الدكتور (الشكل الموحّد لكل الكروت في الموقع) ─────────── */
+
+.react-page .ah-dr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: var(--clinic-surface);
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r);
+  box-shadow: var(--cw-shadow-1);
+}
+
+.react-page .ah-dr-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--clinic-tint);
+}
+
+.react-page .ah-dr-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.react-page .ah-dr-card:hover .ah-dr-img-wrap img {
+  transform: scale(1.04);
+}
+
+.react-page .ah-dr-spec-pill {
+  position: absolute;
+  inset: auto; /* يلغي أي تمدد من الستايل القديم (كان بيغطّي الصورة كلها) */
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  height: auto;
+  padding: 5px 12px;
+  border-radius: var(--cw-r-pill);
+  background: rgb(255 255 255 / 94%);
+  color: var(--dark-teal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.6;
+  box-shadow: 0 2px 10px rgb(7 91 89 / 18%);
+}
+
+body.dark .react-page .ah-dr-spec-pill {
+  background: rgb(14 34 33 / 90%);
+  color: #c8f0e9;
+}
+
+.react-page .ah-dr-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+  text-align: center;
+}
+
+.react-page .ah-dr-name {
+  margin: 0;
+  color: var(--clinic-ink);
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.react-page .ah-dr-meta {
+  margin: 0;
+  color: var(--clinic-muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.react-page .ah-dr-meta i {
+  color: var(--clinic-primary);
+  margin-inline-end: 2px;
+}
+
+.react-page .dc-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-block-start: auto;
+  padding-block-start: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.react-page .dc-card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ── 6) التقييم بالنجوم ─────────────────────────────────────────────────── */
+
+.react-page .dc-rating,
+.react-page .dp-rating-wrap,
+.react-page .dp-card-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--clinic-muted);
+  font-size: 0.84rem;
+}
+
+.react-page .dc-rating--none span,
+.react-page .dc-rating--none {
+  color: var(--clinic-muted) !important;
+  font-size: 0.8rem;
+}
+
+.react-page .dc-stars,
+.react-page .dp-stars,
+.react-page .ba-review-stars {
+  direction: ltr;
+  display: inline-block;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--cw-star) var(--pct, 0%), var(--clinic-line-strong) var(--pct, 0%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.react-page .dc-rating__num,
+.react-page .dp-card-rating-num,
+.react-page .dp-rating-value {
+  color: var(--clinic-ink);
+  font-weight: 800;
+}
+
+/* ── 7) الأزرار ────────────────────────────────────────────────────────── */
+
+.btn,
+button.btn,
+a.btn,
+.react-page .btn {
+  display: inline-flex;
+  min-height: var(--cw-control-h);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 1px solid transparent !important;
+  border-radius: var(--cw-r-sm) !important;
+  background-image: none !important;
+  box-shadow: none;
+  font-family: var(--cw-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transform: none !important;
+}
+
+.btn:hover { transform: none !important; }
+
+.btn:focus-visible,
+.btn:focus {
+  box-shadow: var(--cw-focus);
+  outline: 0;
+}
+
+.btn-primary,
+.btn-success {
+  background-color: var(--clinic-primary) !important;
+  border-color: var(--clinic-primary) !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-success:hover,
+.btn-success:focus {
+  background-color: var(--dark-teal) !important;
+  border-color: var(--dark-teal) !important;
+  color: #fff !important;
+}
+
+.btn-outline-success,
+.btn-outline-primary,
+.btn-outline-secondary {
+  background-color: transparent !important;
+  border-color: var(--clinic-line-strong) !important;
+  color: var(--clinic-primary) !important;
+}
+
+.btn-outline-success:hover,
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+  background-color: var(--clinic-primary) !important;
+  border-color: var(--clinic-primary) !important;
+  color: #fff !important;
+}
+
+.btn-outline-danger {
+  background-color: transparent !important;
+  border-color: var(--cw-danger) !important;
+  color: var(--cw-danger) !important;
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--cw-danger) !important;
+  color: #fff !important;
+}
+
+.btn-link {
+  min-height: 0;
+  padding: 0;
+  border: 0 !important;
+  color: var(--clinic-primary) !important;
+  text-decoration: underline;
+}
+
+.btn-sm { min-height: 36px; padding: 0 14px; font-size: 0.86rem; }
+.btn-lg { min-height: 50px; padding: 0 26px; font-size: 1rem; }
+
+/* أزرار كاردات الجهات */
+.react-page .ah-dr-btn {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid var(--clinic-primary);
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-primary);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.react-page .ah-dr-btn:hover {
+  background: var(--dark-teal);
+  border-color: var(--dark-teal);
+  color: #fff;
+}
+
+.react-page .ah-dr-btn--ghost {
+  background: transparent;
+  border-color: var(--clinic-line-strong);
+  color: var(--clinic-primary);
+}
+
+.react-page .ah-dr-btn--ghost:hover {
+  background: var(--clinic-tint);
+  border-color: var(--clinic-primary);
+  color: var(--dark-teal);
+}
+
+/* style.css فيها button { border: none !important } — بنرجّع حد الأزرار اللي محتاجة حد */
+.react-page button.bk-menu-btn,
+.react-page button.dc-nav__icon-button {
+  border: 1px solid var(--clinic-line) !important;
+}
+
+/* ── 8) الحقول والفورمات ───────────────────────────────────────────────── */
+
+.form-label,
+.react-page label.form-label {
+  margin-block-end: 6px;
+  color: var(--clinic-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.form-control,
+.form-select,
+.react-page .form-control,
+.react-page .form-select,
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+input[type='number'],
+input[type='password'],
+input[type='search'],
+input[type='date'],
+input[type='file'],
+select,
+textarea {
+  min-height: var(--cw-control-h);
+  padding: 10px 14px;
+  border: 1px solid var(--clinic-line-strong) !important;
+  border-radius: var(--cw-r-sm) !important;
+  background-color: var(--clinic-surface) !important;
+  color: var(--clinic-ink) !important;
+  font-family: var(--cw-font);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea.form-control,
+.react-page textarea {
+  min-height: 120px;
+  padding-block: 12px;
+  resize: vertical;
+}
+
+.form-control:focus,
+.form-select:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--clinic-primary) !important;
+  box-shadow: var(--cw-focus) !important;
+  outline: 0;
+}
+
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--clinic-muted);
+  opacity: 0.85;
+}
+
+.form-control.is-invalid,
+.was-validated .form-control:invalid {
+  border-color: var(--cw-danger) !important;
+  box-shadow: var(--cw-ring-danger) !important;
+}
+
+.invalid-feedback,
+.form-control.is-invalid ~ .invalid-feedback {
+  color: var(--cw-danger);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+/* checkbox / radio: في RTL كان المربع بيروح شمال واللابل يمين */
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-inline-start: 0;
+  margin-block-end: 10px;
+}
+
+.form-check .form-check-input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 4px 0 0;
+  border: 1px solid var(--clinic-line-strong);
+  border-radius: 4px;
+  background-color: var(--clinic-surface);
+}
+
+.form-check .form-check-input:checked {
+  background-color: var(--clinic-primary);
+  border-color: var(--clinic-primary);
+}
+
+.form-check .form-check-input[type='radio'] {
+  border-radius: 50%;
+}
+
+.form-check .form-check-label {
+  margin: 0;
+  color: var(--clinic-ink);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.input-group-text {
+  border: 1px solid var(--clinic-line-strong);
+  background: var(--clinic-tint);
+  color: var(--clinic-muted);
+}
+
+/* تلميح صغير تحت الحقل */
+.react-page .form-text,
+.react-page small.text-muted {
+  color: var(--clinic-muted) !important;
+  font-size: 0.82rem;
+}
+
+/* ── 9) الشارات (badges) ───────────────────────────────────────────────── */
+
+.badge,
+.react-page .badge,
+.react-page .bk-badge,
+.react-page .pr-badge,
+.react-page .pr-status,
+.react-page .dp-service-tag,
+.react-page .dp-clinic-badge,
+.react-page .svc-type,
+.react-page .bk-partner__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--cw-r-pill) !important;
+  background: var(--clinic-tint);
+  color: var(--dark-teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+body.dark .react-page .bk-badge,
+body.dark .react-page .pr-badge,
+body.dark .react-page .pr-status,
+body.dark .react-page .dp-service-tag,
+body.dark .react-page .dp-clinic-badge,
+body.dark .react-page .svc-type,
+body.dark .react-page .bk-partner__type,
+body.dark .badge {
+  background: rgb(101 197 183 / 18%);
+  color: #a8e9e6;
+}
+
+.badge.bg-primary,
+.react-page .badge.bg-primary {
+  background: var(--clinic-primary) !important;
+  color: #fff;
+}
+
+.badge.bg-danger {
+  background: var(--cw-danger) !important;
+  color: #fff;
+}
+
+/* شارة نوع الجهة: نفس الشكل، والفرق في درجة اللون بس */
+.react-page .svc-type--lab,
+.react-page .bk-partner__type--lab,
+.react-page .pr-badge--lab {
+  background: var(--cw-info-bg);
+  color: var(--cw-info);
+}
+
+.react-page .svc-type--radiology,
+.react-page .bk-partner__type--radiology,
+.react-page .pr-badge--radiology {
+  background: var(--cw-warn-bg);
+  color: var(--cw-warn);
+}
+
+.react-page .svc-type--clinic,
+.react-page .bk-partner__type--clinic,
+.react-page .pr-badge--clinic {
+  background: var(--cw-ok-bg);
+  color: var(--cw-ok);
+}
+
+/* حالة الطلب (معلّق / مقبول / مرفوض) */
+.react-page .pr-status--pending { background: var(--cw-warn-bg); color: var(--cw-warn); }
+.react-page .pr-status--approved,
+.react-page .pr-status--accepted { background: var(--cw-ok-bg); color: var(--cw-ok); }
+.react-page .pr-status--rejected { background: var(--cw-danger-bg); color: var(--cw-danger); }
+
+body.dark .react-page .svc-type--lab,
+body.dark .react-page .bk-partner__type--lab,
+body.dark .react-page .pr-badge--lab { background: rgb(29 92 158 / 28%); color: #b9d8fb; }
+
+body.dark .react-page .svc-type--radiology,
+body.dark .react-page .bk-partner__type--radiology,
+body.dark .react-page .pr-badge--radiology { background: rgb(180 83 9 / 28%); color: #f7c98b; }
+
+body.dark .react-page .svc-type--clinic,
+body.dark .react-page .bk-partner__type--clinic,
+body.dark .react-page .pr-badge--clinic { background: rgb(44 139 97 / 26%); color: #9de3bd; }
+
+/* ── 10) عناوين الأقسام ────────────────────────────────────────────────── */
+
+.react-page .svc-section__head,
+.react-page .cw-section__head,
+.react-page .rad-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: 20px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--clinic-line);
+}
+
+.react-page .svc-section__head h2,
+.react-page .cw-section__head h2,
+.react-page .rad-section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.55rem);
+  font-weight: 800;
+}
+
+.react-page .svc-kicker,
+.react-page .cw-kicker,
+.react-page .svc-eyebrow,
+.react-page .rad-section-kicker,
+.react-page .rad-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: 6px;
+  color: var(--clinic-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.react-page .svc-count,
+.react-page .cw-count,
+.react-page .rad-result-count {
+  color: var(--clinic-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* الكيكر جوه الهيرو التيل: أبيض على خلفية شفافة عشان يبان */
+.react-page .svc-hero .svc-eyebrow,
+.react-page .svc-hero .svc-kicker,
+.react-page .dp-hero .svc-kicker {
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: var(--cw-r-pill);
+  background: rgb(255 255 255 / 16%);
+  color: #fff;
+}
+
+/* عنوان قسم عادي (مش جوه كارد) */
+.react-page .ah-section-title,
+.react-page .ba-specialties h2,
+.react-page .ba-stats-title {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.75rem);
+  font-weight: 800;
+}
+
+.react-page .ah-section-subtitle,
+.react-page .ba-stats-subtitle {
+  color: var(--clinic-muted);
+  font-size: 0.96rem;
+}
+
+/* ── 11) الحالة الفاضية ────────────────────────────────────────────────── */
+
+.react-page .svc-empty,
+.react-page .cw-empty,
+.react-page .rad-empty,
+.react-page .dp-not-found,
+.react-page .empty-state {
+  display: block;
+  margin: 0;
+  padding: 26px 20px;
+  border: 1px dashed var(--clinic-line-strong);
+  border-radius: var(--cw-r);
+  background: var(--clinic-tint);
+  color: var(--clinic-muted) !important;
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+.react-page .svc-empty.d-none,
+.react-page .cw-empty.d-none {
+  display: none !important;
+}
+
+/* ── 12) التنبيهات ─────────────────────────────────────────────────────── */
+/* نظام واحد للتنبيهات: نفس المقاس والشكل في كل صفحة.
+   كل الخصائص منطقية (inline-start/end) فالتنبيه بيتبع اتجاه الصفحة لوحده:
+   عربي = RTL، إنجليزي = LTR، من غير أي dir ثابت في الـ HTML. */
+
+.alert,
+.react-page .alert {
+  padding: 13px 16px;
+  border: 1px solid var(--clinic-line) !important;
+  border-inline-start: 4px solid var(--clinic-primary) !important;
+  border-radius: var(--cw-r-sm) !important;
+  background: var(--clinic-tint) !important;
+  color: var(--clinic-ink) !important;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  text-align: start;
+  direction: inherit;
+  unicode-bidi: isolate;
+}
+
+.alert > :last-child { margin-block-end: 0; }
+
+.alert-warning,
+.react-page .alert-warning { border-inline-start-color: var(--cw-warn) !important; background: var(--cw-warn-bg) !important; }
+.alert-danger,
+.react-page .alert-danger { border-inline-start-color: var(--cw-danger) !important; background: var(--cw-danger-bg) !important; }
+.alert-success,
+.react-page .alert-success { border-inline-start-color: var(--cw-ok) !important; background: var(--cw-ok-bg) !important; }
+.alert-info,
+.react-page .alert-info { border-inline-start-color: var(--cw-info) !important; background: var(--cw-info-bg) !important; }
+.alert-light,
+.react-page .alert-light { background: var(--clinic-surface) !important; }
+
+.alert-link { font-weight: 700; }
+
+.react-page .custom-alert {
+  border-radius: var(--cw-r-sm);
+  box-shadow: var(--cw-shadow-2);
+  font-size: 0.94rem;
+}
+
+/* ── 13) الهيرو (رأس الصفحة) ───────────────────────────────────────────── */
+
+/* خدمات / عيادة / دكتور / شروط: نفس التدرّج ونفس المسافات */
+.react-page .svc-hero,
+.react-page .dp-hero,
+.react-page .tc-hero,
+.react-page .rad-hero {
+  position: relative;
+  padding-block: clamp(40px, 6vw, 72px);
+  background: linear-gradient(135deg, var(--dark-teal) 0%, #077a75 62%, #0a837c 100%) !important;
+  color: #fff;
+  overflow: hidden;
+}
+
+.react-page .svc-hero h1,
+.react-page .dp-hero h1,
+.react-page .dp-hero-name,
+.react-page .tc-hero h1,
+.react-page .rad-hero h1 {
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.35rem);
+  line-height: 1.35;
+  margin-block-end: 10px;
+}
+
+.react-page .svc-hero p,
+.react-page .dp-hero-spec,
+.react-page .tc-hero p,
+.react-page .rad-hero p {
+  color: #f0fbf9;
+  font-size: 1rem;
+  line-height: 1.85;
+  max-width: 62ch;
+}
+
+.react-page .svc-hero a:not(.btn),
+.react-page .dp-hero a:not(.btn) {
+  color: #d9f6f0;
+}
+
+.react-page .dp-hero .btn,
+.react-page .svc-hero .btn {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: var(--dark-teal) !important;
+}
+
+.react-page .dp-hero .btn:hover,
+.react-page .svc-hero .btn:hover {
+  background: var(--extra-light-teal) !important;
+  border-color: var(--extra-light-teal) !important;
+  color: var(--dark-teal) !important;
+}
+
+.react-page .dp-hero-image-wrap {
+  width: min(100%, 240px);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 4px solid rgb(255 255 255 / 55%);
+  border-radius: var(--cw-r-lg);
+  box-shadow: var(--cw-shadow-3);
+}
+
+.react-page .dp-hero-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* الشارات والكاردات الصغيرة جوه الهيرو */
+.react-page .dp-hero .dp-clinic-badge,
+.react-page .dp-hero .badge {
+  background: rgb(255 255 255 / 18%) !important;
+  color: #fff !important;
+  border: 1px solid rgb(255 255 255 / 30%);
+}
+
+.react-page .dp-stats-row .dp-stat-card {
+  background: rgb(255 255 255 / 12%) !important;
+  border: 1px solid rgb(255 255 255 / 22%) !important;
+  box-shadow: none !important;
+  color: #fff;
+}
+
+.react-page .dp-stats-row .dp-stat-card * {
+  color: #fff !important;
+}
+
+.react-page .dp-hero .text-muted,
+.react-page .svc-hero .text-muted {
+  color: rgb(255 255 255 / 78%) !important;
+}
+
+/* هيرو الصفحة الرئيسية وصفحة "عن العيادة" (صور) — نفس الطبقة الداكنة */
+.react-page .ba-hero,
+.react-page .ah-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.react-page .ba-hero::after,
+.react-page .ah-hero-overlay {
+  background: linear-gradient(180deg, rgb(7 46 45 / 62%) 0%, rgb(7 46 45 / 78%) 100%) !important;
+}
+
+.react-page .ba-hero h1,
+.react-page .ah-hero-content h1 {
+  color: #fff !important;
+  font-weight: 800;
+  text-shadow: 0 2px 18px rgb(4 40 39 / 45%);
+}
+
+.react-page .ba-hero p,
+.react-page .ah-hero-content p {
+  color: rgb(255 255 255 / 92%) !important;
+  font-size: 1.05rem;
+}
+
+.react-page .ba-hero .btn-primary {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: var(--dark-teal) !important;
+}
+
+.react-page .ba-hero .btn-primary:hover {
+  background: var(--extra-light-teal) !important;
+  border-color: var(--extra-light-teal) !important;
+}
+
+/* البحث في صفحة الخدمات */
+.react-page .svc-search,
+.react-page .rad-search-panel {
+  margin-block-start: 20px;
+}
+
+.react-page .svc-search__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 16px;
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-surface);
+  box-shadow: var(--cw-shadow-2);
+}
+
+.react-page .svc-search__label i {
+  color: var(--clinic-primary);
+}
+
+.react-page .svc-search__label input {
+  min-height: 42px;
+  padding-inline: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.react-page .svc-result-count {
+  display: inline-block;
+  margin-block-start: 10px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.86rem;
+}
+
+.react-page .svc-section {
+  padding-block: clamp(30px, 4vw, 52px);
+}
+
+.react-page .svc-note {
+  margin-block: 10px 40px;
+  padding: 16px 18px;
+  border: 1px solid var(--clinic-line);
+  border-inline-start: 4px solid var(--clinic-primary);
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-surface);
+  color: var(--clinic-muted);
+  font-size: 0.9rem;
+}
+
+.react-page .svc-note i {
+  color: var(--clinic-primary);
+}
+
+/* ── 14) لوحة الملف الشخصي ─────────────────────────────────────────────── */
+
+.profile-dashboard {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 36px);
+}
+
+.profile-dashboard .sidebar {
+  position: sticky;
+  inset-block-start: 92px;
+  align-self: start;
+  min-height: auto !important;
+  padding: 26px 20px !important;
+  border-radius: var(--cw-r-lg) !important;
+  background: linear-gradient(160deg, var(--dark-teal) 0%, var(--primary-teal) 100%) !important;
+  box-shadow: var(--cw-shadow-2) !important;
+  color: #fff;
+}
+
+.profile-dashboard .profile-pic {
+  width: 104px;
+  height: 104px;
+  border: 3px solid rgb(255 255 255 / 65%);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-dashboard .profile-name {
+  margin-block: 12px 2px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.profile-dashboard .profile-id {
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.8rem;
+}
+
+.profile-dashboard .menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 4px;
+  padding: 10px 12px;
+  border-radius: var(--cw-r-sm);
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  border-inline-start: 3px solid transparent;
+}
+
+.profile-dashboard .menu-item:hover,
+.profile-dashboard .menu-item.active {
+  background: rgb(255 255 255 / 16%);
+  border-inline-start-color: #fff;
+  color: #fff;
+  transform: none !important;
+}
+
+.profile-dashboard .menu-item i {
+  font-size: 1rem;
+}
+
+.profile-dashboard .logout-btn {
+  width: 100%;
+  min-height: 42px;
+  margin-block-start: 22px;
+  padding: 0 16px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--cw-r-sm);
+  background: transparent;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.profile-dashboard .logout-btn:hover {
+  background: #fff;
+  color: var(--dark-teal);
+  transform: none !important;
+}
+
+.profile-dashboard .main-content {
+  min-width: 0;
+  padding: 0 !important;
+}
+
+.profile-dashboard .section > h2 {
+  margin-block-end: 18px;
+  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.65rem);
+  font-weight: 800;
+}
+
+.profile-dashboard .section .card {
+  padding: clamp(18px, 2.4vw, 26px) !important;
+}
+
+/* حقول العرض: اللابل فوق القيمة، والاتنين على نفس السطر */
+.profile-dashboard .section label.text-muted {
+  display: block;
+  margin-block-end: 2px;
+  color: var(--clinic-muted) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.profile-dashboard .section p[id^='display'],
+.profile-dashboard .section .mb-2 {
+  margin-block-end: 0;
+  color: var(--clinic-ink);
+  font-size: 0.98rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* صفحة الشروط: نفس الكارد ونفس لون الهوية بدل ٥ ألوان مختلفة */
+.react-page .tc-card::before {
+  background: var(--clinic-primary) !important;
+  width: 4px !important;
+}
+
+.react-page .tc-card .tc-icon-wrap {
+  width: 44px;
+  height: 44px;
+  margin-block-end: 14px;
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-tint) !important;
+  color: var(--clinic-primary) !important;
+  font-size: 1.15rem;
+}
+
+.react-page .tc-card h6 {
+  margin-block-end: 8px;
+  color: var(--clinic-ink);
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.react-page .tc-card p {
+  color: var(--clinic-muted);
+  font-size: 0.94rem;
+  line-height: 1.85;
+}
+
+.react-page .tc-card strong {
+  color: var(--clinic-primary);
+  font-weight: 800;
+}
+
+.react-page .tc-section {
+  padding-block: clamp(28px, 4vw, 52px) !important;
+  background: transparent !important;
+}
+
+.react-page .tc-hero-icon {
+  width: 60px;
+  height: 60px;
+  margin-block-end: 16px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 16%);
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.react-page .tc-agree-wrap {
+  padding-block: clamp(30px, 4vw, 48px);
+  background: linear-gradient(135deg, var(--dark-teal) 0%, var(--primary-teal) 100%) !important;
+}
+
+.react-page .btn-agree {
+  min-height: 48px;
+  padding: 0 38px;
+  border: 1px solid #fff !important;
+  border-radius: var(--cw-r-sm) !important;
+  background: #fff;
+  color: var(--dark-teal);
+  font-weight: 800;
+}
+
+.react-page .btn-agree:hover {
+  background: var(--extra-light-teal);
+  color: var(--dark-teal);
+}
+
+/* ── 15) لوحة الأدمن ───────────────────────────────────────────────────── */
+
+.react-page .ad-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px !important;
+}
+
+.react-page .ad-stat__n {
+  color: var(--clinic-primary);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.react-page .ad-stat__l {
+  color: var(--clinic-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.react-page .ad-tabs {
+  gap: 8px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--clinic-line);
+}
+
+.react-page .ad-tabs .nav-link {
+  padding: 8px 16px;
+  border: 1px solid var(--clinic-line-strong);
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-surface);
+  color: var(--clinic-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.react-page .ad-tabs .nav-link.active,
+.react-page .ad-tabs .nav-link.active:hover {
+  background: var(--clinic-primary);
+  border-color: var(--clinic-primary);
+  color: #fff !important;
+}
+
+/* ── 16) الجداول ───────────────────────────────────────────────────────── */
+
+.table,
+.react-page .table {
+  --bs-table-bg: transparent;
+  margin-block-end: 0;
+  color: var(--clinic-ink);
+  font-size: 0.92rem;
+  border-color: var(--clinic-line);
+}
+
+.table > :not(caption) > * > * {
+  padding: 12px 14px;
+  border-block-end: 1px solid var(--clinic-line);
+  background: transparent;
+  color: inherit;
+}
+
+.table thead th {
+  color: var(--clinic-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table tbody tr:hover > * {
+  background: var(--clinic-tint);
+}
+
+/* ── 17) كارت الحجز (بروفايل المريض) ──────────────────────────────────── */
+
+.react-page .bk-card {
+  padding: 18px 20px !important;
+}
+
+.react-page .bk-card__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.react-page .bk-card__clinic {
+  color: var(--clinic-muted);
+  font-size: 0.88rem;
+}
+
+.react-page .bk-field__label {
+  color: var(--clinic-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.react-page .bk-card .bk-field__value {
+  color: var(--clinic-ink) !important;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.react-page .bk-links {
+  gap: 8px;
+}
+
+.react-page .bk-link {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--clinic-line-strong);
+  border-radius: var(--cw-r-pill);
+  background: var(--clinic-surface);
+  color: var(--clinic-primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.react-page .bk-link:hover {
+  background: var(--clinic-primary);
+  border-color: var(--clinic-primary);
+  color: #fff;
+}
+
+.react-page .bk-partners {
+  padding: 20px 20px 8px !important;
+}
+
+.react-page .bk-partners__title {
+  color: var(--clinic-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.react-page .bk-partners__group h5 {
+  margin-block: 14px 10px;
+  color: var(--clinic-primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.react-page .bk-partners__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  justify-content: start;
+  gap: 12px;
+}
+
+/* كارت واحد أو اتنين مايتوزعوش على عرض الصفحة كلها */
+@media (min-width: 992px) {
+  .react-page .bk-partners__grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 300px));
+  }
+}
+
+.react-page .bk-partner {
+  padding: 14px 16px;
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r);
+  background: var(--clinic-surface);
+}
+
+.react-page .bk-partner__name {
+  margin-block: 6px 4px;
+  color: var(--clinic-ink);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.react-page .bk-partner__addr,
+.react-page .bk-partner__note {
+  color: var(--clinic-muted);
+  font-size: 0.8rem;
+}
+
+/* ── 18) تاب الشراكات ─────────────────────────────────────────────────── */
+
+.react-page .pr-card {
+  padding: 16px 18px !important;
+  align-self: start;
+}
+
+/* أيقونات قسم "من نخدم؟" بلون الهوية بدل الأحمر والأصفر */
+.react-page .ba-who .card i {
+  color: var(--clinic-primary) !important;
+}
+
+.react-page .pr-card__name {
+  color: var(--clinic-ink);
+  font-weight: 700;
+}
+
+.react-page .pr-amount {
+  color: var(--clinic-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.react-page .pr-message {
+  color: var(--clinic-muted);
+  font-size: 0.88rem;
+}
+
+.react-page .pr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+/* ── 19) نوافذ منبثقة ─────────────────────────────────────────────────── */
+
+.modal-content {
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r-lg);
+  background: var(--clinic-surface);
+  color: var(--clinic-ink);
+  box-shadow: var(--cw-shadow-3);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--clinic-line);
+}
+
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.dropdown-menu {
+  padding: 6px;
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-surface);
+  box-shadow: var(--cw-shadow-2);
+}
+
+.dropdown-item {
+  padding: 8px 12px;
+  border-radius: var(--cw-r-xs);
+  color: var(--clinic-ink);
+  font-size: 0.9rem;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: var(--clinic-tint);
+  color: var(--clinic-primary);
+}
+
+/* ── 20) المظهر الداكن ─────────────────────────────────────────────────── */
+
+body.dark {
+  background: var(--clinic-canvas) !important;
+  color: var(--clinic-ink);
+}
+
+body.dark .card,
+body.dark .modal-content,
+body.dark .offcanvas,
+body.dark .list-group-item,
+body.dark .dropdown-menu,
+body.dark .table,
+body.dark .form-control,
+body.dark .form-select {
+  background-color: var(--clinic-surface);
+  border-color: var(--clinic-line);
+  color: var(--clinic-ink);
+}
+
+body.dark .react-page .card :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--clinic-ink) !important;
+}
+
+body.dark .text-muted,
+body.dark .text-secondary {
+  color: var(--clinic-muted) !important;
+}
+
+body.dark .react-page .bk-partner,
+body.dark .react-page .bk-partners,
+body.dark .react-page .pr-card {
+  background: var(--clinic-surface) !important;
+  border-color: var(--clinic-line) !important;
+}
+
+/* ── 21) أدوات صغيرة ──────────────────────────────────────────────────── */
+
+.react-page [hidden] {
+  display: none !important;
+}
+
+/* الأيقونة العائمة للشات: حجم وحدّة ثابتين في كل الصفحات */
+#emergencyChatFab {
+  box-shadow: 0 12px 28px rgb(7 91 89 / 28%) !important;
+}
+
+/* الظهور بالسكرول: المحتوى مايختفيش أبداً لو الأنيميشن ما اشتغلتش.
+   قبل كده كان opacity: 0 لحد ما الـ observer يشتغل، وأي قفزة أو سكرول سريع
+   كانت بتسيب أقسام كاملة فاضية. دلوقتي بيبدأ ظاهر وبينزلق بس. */
+.react-page .reveal-item {
+  opacity: 1 !important;
+  transform: translateY(12px);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.react-page .reveal-item.revealed {
+  opacity: 1 !important;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-page .reveal-item {
+    transform: none !important;
+  }
+}
+
+
+/* ── تصحيحات صفحات محددة ─────────────────────────────────────────────── */
+
+/* صفحة الإشعارات: العنوان والوصف تحت بعض مش جنب بعض */
+.react-page .notification-page .top-bar {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.react-page .notification-page .top-bar h4 {
+  margin: 0;
+}
+
+/* صفحات فيها كارت فورم + كارت معلومات: نفس الطول */
+.react-page .row.align-items-center > [class*='col-lg-6'] {
+  align-self: stretch;
+}
+
+.react-page .row.align-items-center > [class*='col-lg-6'] > .card {
+  height: 100%;
+}
+
+/* تنبيهات المعلومات بلون الهوية بدل الأزرق */
+:root {
+  --cw-info: #0a6b66;
+  --cw-info-bg: #eaf5f2;
+}
+
+body.dark {
+  --cw-info: #9de3d6;
+  --cw-info-bg: #16332f;
+}
+
+/* ── 22) التجاوب ──────────────────────────────────────────────────────── */
+
+@media (max-width: 992px) {
+  .profile-dashboard .sidebar {
+    position: static;
+    margin-block-end: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 0.97rem;
+  }
+
+  .react-page .dp-hero,
+  .react-page .svc-hero,
+  .react-page .tc-hero {
+    padding-block: 34px;
+    text-align: center;
+  }
+
+  .react-page .dp-hero p,
+  .react-page .svc-hero p {
+    margin-inline: auto;
+  }
+
+  .btn,
+  .react-page .btn {
+    min-height: 44px;
+    font-size: 0.92rem;
+  }
+
+  .react-page .svc-section__head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── مودال ──────────────────────────────────────────────────────
+   بوتستراب اللي محمّل هو نسخة LTR، وزر الإغلاق فيه بياخد margin-left:auto
+   فكان بيلزق في العنوان في وضع RTL. بنثبّت الهيدر على الطرفين بدل كده. */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-header .modal-title {
+  margin: 0;
+}
+
+.modal-header .btn-close {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   9) هيرو الصفحة الرئيسية (صورة الدكتور من أصول المشروع)
+   ───────────────────────────────────────────────────────────────────────
+   الهيرو كان بارتفاع الشاشة كلها وفاضي، ومكان الصورة بقى جراديانت.
+   دلوقتي عمودين: النص + صورة الدكتور، والارتفاع بيتحدد من المحتوى.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.react-page .ba-hero {
+  display: flex;
+  align-items: center;
+  min-height: clamp(430px, 70vh, 660px);
+  height: auto;
+  padding: clamp(24px, 5vw, 56px) 0 clamp(32px, 6vw, 64px);
+}
+
+/* الطبقات الداكنة القديمة كانت للصور — مفيش صور دلوقتي */
+.react-page .ba-hero::before,
+.react-page .ba-hero::after {
+  background: none;
+}
+
+.ba-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 44px);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .ba-hero__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+
+.ba-hero__text {
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .ba-hero__text {
+    text-align: start;
+  }
+}
+
+.ba-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: var(--cw-r-pill);
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.react-page .ba-hero .hero-title {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(1.85rem, 4vw, 3.05rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: inherit;
+}
+
+.react-page .ba-hero .hero-subtitle {
+  max-width: 38ch;
+  margin: 0 auto 26px;
+  color: rgb(255 255 255 / 92%);
+  font-size: clamp(0.98rem, 1.6vw, 1.15rem);
+  text-align: inherit;
+}
+
+@media (min-width: 992px) {
+  .react-page .ba-hero .hero-subtitle {
+    margin-inline: 0;
+  }
+}
+
+.ba-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .ba-hero__actions {
+    justify-content: flex-start;
+  }
+}
+
+.ba-hero__media {
+  display: flex;
+  justify-content: center;
+}
+
+.ba-hero__photo {
+  position: relative;
+  width: min(330px, 68vw);
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 26%);
+  border-radius: 30px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.ba-hero__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+@media (min-width: 992px) {
+  .ba-hero__photo {
+    width: min(360px, 100%);
+  }
+}
+
+/* زر "الخدمات الطبية" — شفاف بحد أبيض عشان يفرق عن زر الحجز الأبيض */
+.react-page .ba-hero .btn-outline-light {
+  border: 2px solid rgb(255 255 255 / 75%);
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+  font-weight: 700;
+}
+
+.react-page .ba-hero .btn-outline-light:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 20%);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   10) السلايدر (carousel) — كومبوننت واحد لكل الصفحات
+   ───────────────────────────────────────────────────────────────────────
+   مبني على scroll-snap: السحب باللمس شغال، RTL شغال، والكيبورد شغال.
+   عدد الكروت الظاهرة من --cw-per-base، والأسهم بتظهر على الديسكتوب بس.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.cw-section-head {
+  margin-bottom: clamp(18px, 2.6vw, 32px);
+  text-align: center;
+}
+
+.cw-section-head h2 {
+  margin-bottom: 6px;
+}
+
+.cw-carousel {
+  --cw-per-base: 1;
+  --cw-car-gap: 20px;
+  position: relative;
+}
+
+@media (min-width: 576px) {
+  .cw-carousel {
+    --cw-per-base: 2;
+  }
+}
+
+@media (min-width: 992px) {
+  .cw-carousel {
+    --cw-per-base: 3;
+    --cw-car-gap: 24px;
+    padding-inline: 58px;
+  }
+}
+
+.cw-carousel__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+}
+
+.cw-carousel__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.cw-carousel__viewport:focus-visible {
+  outline: 3px solid var(--cw-focus);
+  outline-offset: 3px;
+  border-radius: var(--cw-r);
+}
+
+.cw-carousel__track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--cw-car-gap);
+}
+
+.cw-carousel__item {
+  flex: 0 0 calc((100% - (var(--cw-per-base) - 1) * var(--cw-car-gap)) / var(--cw-per-base));
+  display: flex;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cw-carousel__item > * {
+  width: 100%;
+}
+
+/* جهة أو اتنين بس: الكروت بتتوسط بدل ما تفضل على طرف */
+.cw-carousel.is-static .cw-carousel__track {
+  justify-content: center;
+}
+
+.cw-carousel__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--clinic-line);
+  border-radius: 50%;
+  background: var(--clinic-surface);
+  color: var(--clinic-primary);
+  box-shadow: var(--cw-shadow-1);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+@media (min-width: 992px) {
+  .cw-carousel__nav {
+    display: flex;
+  }
+}
+
+.cw-carousel__nav--prev {
+  inset-inline-start: 0;
+}
+
+.cw-carousel__nav--next {
+  inset-inline-end: 0;
+}
+
+.cw-carousel__nav:hover:not(.is-disabled) {
+  background: var(--clinic-primary);
+  color: #fff;
+}
+
+.cw-carousel__nav.is-disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.cw-carousel__nav.is-hidden {
+  display: none !important;
+}
+
+/* سهم لكل اتجاه: في العربي بيشاور ناحية اللي بعده */
+[dir='rtl'] .cw-i-ltr,
+[dir='ltr'] .cw-i-rtl {
+  display: none;
+}
+
+.cw-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.cw-carousel__dots.is-hidden {
+  display: none;
+}
+
+.cw-carousel__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--clinic-line-strong);
+  cursor: pointer;
+  transition: width 0.2s, background 0.2s;
+}
+
+.cw-carousel__dot.is-active {
+  width: 26px;
+  border-radius: var(--cw-r-pill);
+  background: var(--clinic-primary);
+}
+
+/* كروت السلايدر: ارتفاع صورة واحد عشان الكروت تطلع بنفس المقاس */
+.cw-carousel .ah-dr-img-wrap {
+  height: clamp(170px, 17vw, 210px);
+}
+
+.cw-carousel .ah-dr-card {
+  height: 100%;
+}
+
+.cw-carousel .ah-dr-body {
+  flex: 1;
+}
+
+/* ── منع التمرير الأفقي ────────────────────────────────────────────────────
+   صفوف بوتستراب (row) بمارجن سالب بتطلع 12px بره الصفحة على الموبايل،
+   فالموبايل كان بيتسحب يمين وشمال. clip مش بيعمل سكرول كونتينر فـ sticky شغال. */
+html,
+body {
+  overflow-x: clip;
+}
+
+.react-page img,
+.react-page svg {
+  max-width: 100%;
+}
+
+/* جداول الأدمن: تتسحب جوه نفسها مش تمدّ الصفحة */
+.react-page .table-responsive {
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* Home hero photo carousel. All slides are local project assets. */
+.react-page .ba-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(500px, 76vh, 760px);
+  height: auto;
+  padding: clamp(84px, 12vh, 120px) 0 clamp(52px, 8vh, 84px);
+  overflow: hidden;
+  background: #075b59;
+  text-align: center;
+}
+
+.react-page .ba-hero__slides {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+
+.react-page .ba-hero .ba-hero-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0;
+  transition: opacity 900ms ease-in-out;
+}
+
+.react-page .ba-hero .ba-hero-slide.active {
+  opacity: 1;
+  animation: heroZoom 7s ease-in-out both;
+}
+
+.react-page .ba-hero::before {
+  z-index: 1;
+  background: linear-gradient(135deg, rgb(7 39 42 / 76%), rgb(7 91 89 / 65%) 58%, rgb(4 39 43 / 77%));
+}
+
+.react-page .ba-hero .container {
+  z-index: 2;
+  width: min(100% - 32px, 1140px);
+}
+
+.react-page .ba-hero__text {
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.react-page .ba-hero .hero-subtitle {
+  margin-inline: auto;
+}
+
+.react-page .ba-hero__actions {
+  justify-content: center;
+}
+
+.react-page .ba-hero__indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(28px, 5vh, 44px);
+}
+
+.react-page .ba-hero__indicator {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 99px;
+  background: rgb(255 255 255 / 45%);
+  cursor: pointer;
+  transition: width 180ms ease, background 180ms ease;
+}
+
+.react-page .ba-hero__indicator.is-active {
+  width: 30px;
+  background: #fff;
+}
+
+.react-page .ba-hero__indicator:focus-visible {
+  outline: 3px solid #9ff2dd;
+  outline-offset: 3px;
+}
+
+@media (max-width: 575.98px) {
+  .react-page .ba-hero {
+    min-height: 560px;
+    padding-block: 100px 54px;
+  }
+  .react-page .ba-hero .btn-lg {
+    width: min(100%, 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-page .ba-hero .ba-hero-slide,
+  .react-page .ba-hero__indicator {
+    transition: none;
+    animation: none !important;
+  }
+}
+/* ============================================================================
+   17) إضافات المرحلة: تنبيهات موحّدة، فورمات، نجوم التقييم، التقييمات،
+       تذكيرات الحجز، وملخص الموعد — كلها بنفس ألوان ومقاسات النظام.
+   ========================================================================= */
+
+/* ── 17.1) التنبيهات: نفس الشكل في كل صفحة (فاتح/دارك، عربي/إنجليزي) ─────── */
+.cw-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  border: 1px solid var(--clinic-line);
+  border-inline-start: 4px solid var(--clinic-primary);
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-tint);
+  color: var(--clinic-ink);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-block: 0 14px;
+  /* الاتجاه من الصفحة نفسها: مفيش تنبيه بيتقلب لوحده */
+  direction: inherit;
+  text-align: start;
+  unicode-bidi: isolate;
+}
+
+/* الأيقونة في أول سطر، ومكانها في اتجاه الصفحة (يمين في العربي، شمال في الإنجليزي) */
+.cw-alert > i,
+.cw-alert > .cw-alert__icon {
+  flex: 0 0 auto;
+  margin-block-start: 3px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--clinic-primary);
+}
+
+/* محتوى التنبيه: عنوان + سطر + زرار اختياري */
+.cw-alert > div { min-width: 0; flex: 1 1 auto; }
+.cw-alert .cw-alert__title,
+.cw-alert__title { display: block; margin-block-end: 2px; font-weight: 800; }
+.cw-alert__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+
+.cw-alert a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cw-alert strong { display: inline-block; margin-block-end: 2px; }
+.cw-alert > div > :last-child { margin-block-end: 0; }
+
+.cw-alert--info { border-inline-start-color: var(--cw-info); background: var(--cw-info-bg); }
+.cw-alert--info > i { color: var(--cw-info); }
+.cw-alert--success { border-inline-start-color: var(--cw-ok); background: var(--cw-ok-bg); }
+.cw-alert--success > i { color: var(--cw-ok); }
+.cw-alert--warning { border-inline-start-color: var(--cw-warn); background: var(--cw-warn-bg); }
+.cw-alert--warning > i { color: var(--cw-warn); }
+.cw-alert--danger { border-inline-start-color: var(--cw-danger); background: var(--cw-danger-bg); }
+.cw-alert--danger > i { color: var(--cw-danger); }
+
+body.dark .cw-alert { color: var(--clinic-ink); }
+body.dark .cw-alert--info { background: var(--cw-info-bg); border-color: #24405c; }
+body.dark .cw-alert--success { background: var(--cw-ok-bg); border-color: #234a38; }
+body.dark .cw-alert--warning { background: var(--cw-warn-bg); border-color: #55401f; }
+body.dark .cw-alert--danger { background: var(--cw-danger-bg); border-color: #55303a; }
+
+/* ── 17.2) الفورمات: نفس الحقول والمسافات والأخطاء في كل صفحة ───────────── */
+.cw-form { display: flex; flex-direction: column; gap: 18px; }
+
+.cw-form-section {
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r);
+  padding: 18px 18px 6px;
+  margin: 0;
+  background: var(--clinic-surface);
+}
+
+.cw-form-legend {
+  float: none;
+  width: auto;
+  padding-inline: 8px;
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--clinic-primary);
+}
+
+.cw-field { margin-block-end: 14px; }
+.cw-field:last-child { margin-block-end: 8px; }
+
+.cw-form .form-label,
+.cw-label {
+  display: block;
+  margin-block-end: 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--clinic-ink);
+}
+
+.cw-req { color: var(--cw-danger); margin-inline-start: 3px; }
+
+.cw-form .form-control,
+.cw-form .form-select,
+.cw-form .cw-input {
+  min-height: var(--cw-control-h);
+  border: 1.5px solid var(--clinic-line-strong);
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-surface);
+  color: var(--clinic-ink);
+  font-size: 0.98rem;
+  padding: 10px 14px;
+}
+
+.cw-form textarea.form-control { min-height: 96px; resize: vertical; }
+
+.cw-form .form-control:focus,
+.cw-form .form-select:focus {
+  border-color: var(--clinic-primary);
+  box-shadow: var(--cw-focus);
+  outline: none;
+}
+
+.cw-form .form-control::placeholder,
+.cw-form .form-select::placeholder { color: var(--clinic-muted); opacity: 1; }
+
+.cw-form .form-text { color: var(--clinic-muted); font-size: 0.85rem; }
+
+/* رسالة الخطأ تحت الحقل: مكان ثابت عشان الصفحة ما تقفزش */
+.cw-field-error {
+  display: block;
+  min-height: 0;
+  margin-block-start: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cw-danger);
+}
+
+.cw-field-error:empty { display: none; }
+
+.cw-form .form-control.is-invalid,
+.cw-form .form-select.is-invalid,
+.cw-form textarea.is-invalid {
+  border-color: var(--cw-danger);
+  box-shadow: var(--cw-ring-danger);
+  background-image: none;
+}
+
+.cw-form-submit { margin-block-start: 4px; font-weight: 700; letter-spacing: 0.2px; }
+
+/* ── 17.3) نجوم التقييم ─────────────────────────────────────────────────── */
+.cw-stars {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 4px;
+  direction: ltr;
+}
+
+.cw-stars__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cw-stars__label {
+  cursor: pointer;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: #c8d6d1;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.cw-stars__label:hover { transform: translateY(-2px); }
+.cw-stars__label i { pointer-events: none; }
+
+/* الاتجاه معكوس في الـ DOM، فالتلوين بيتم لأي نجمة قبل النجمة المختارة */
+.cw-stars__input:checked ~ .cw-stars__label,
+.cw-stars__label:hover,
+.cw-stars__label:hover ~ .cw-stars__label { color: var(--cw-star); }
+
+.cw-stars__input:focus-visible + .cw-stars__label { outline: 2px solid var(--clinic-primary); outline-offset: 2px; border-radius: 4px; }
+
+body.dark .cw-stars__label { color: #48605c; }
+body.dark .cw-stars__input:checked ~ .cw-stars__label,
+body.dark .cw-stars__label:hover,
+body.dark .cw-stars__label:hover ~ .cw-stars__label { color: var(--cw-star); }
+
+/* ── 17.4) كروت التقييمات ───────────────────────────────────────────────── */
+.cw-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+.cw-rating-summary { font-size: 0.9rem; font-weight: 700; color: var(--clinic-muted); }
+
+.cw-review-list { display: flex; flex-direction: column; gap: 12px; }
+
+.cw-review {
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r-sm);
+  padding: 12px 14px;
+  background: var(--clinic-tint);
+}
+
+.cw-review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+
+.cw-review__name { font-weight: 700; color: var(--clinic-ink); }
+.cw-review__stars { color: var(--cw-star); letter-spacing: 1px; font-size: 0.95rem; }
+.cw-review__text { margin: 0 0 6px; color: var(--clinic-ink); font-size: 0.95rem; line-height: 1.8; }
+.cw-review__date { font-size: 0.8rem; color: var(--clinic-muted); }
+
+.cw-review-card .cw-form-section { background: transparent; border: 0; padding: 0; }
+
+/* ── 17.5) تذكيرات الحجز (صفحة الإشعارات) ───────────────────────────────── */
+.cw-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-block: 8px 22px;
+}
+
+.cw-page-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: var(--clinic-ink);
+}
+
+.cw-page-title i { color: var(--clinic-primary); }
+
+.cw-page-sub { margin: 0; color: var(--clinic-muted); font-size: 0.93rem; line-height: 1.8; max-width: 70ch; }
+
+.cw-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding-inline: 8px;
+  border-radius: var(--cw-r-pill);
+  background: var(--clinic-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cw-reminder-list { display: flex; flex-direction: column; gap: 14px; }
+
+.cw-reminder {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r);
+  background: var(--clinic-surface);
+  box-shadow: var(--cw-shadow-1);
+}
+
+.cw-reminder__icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--clinic-tint);
+  color: var(--clinic-primary);
+  font-size: 1.2rem;
+}
+
+.cw-reminder__body { flex: 1 1 auto; min-width: 0; }
+
+.cw-reminder__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+
+.cw-reminder__title { font-size: 1.02rem; font-weight: 800; margin: 0; color: var(--clinic-ink); }
+
+.cw-reminder__meta {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: var(--clinic-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cw-reminder__meta i { color: var(--clinic-primary); }
+
+.cw-reminder__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 10px; }
+
+.cw-reminder__retime {
+  margin-block-start: 12px;
+  padding: 12px;
+  border: 1px dashed var(--clinic-line-strong);
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-tint);
+}
+
+.cw-reminder__retime-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cw-reminder__retime-row input { max-width: 240px; }
+
+.cw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--cw-r-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--clinic-tint);
+  color: var(--clinic-ink);
+  border: 1px solid var(--clinic-line);
+}
+
+.cw-chip--due { background: var(--cw-warn-bg); color: var(--cw-warn); border-color: currentColor; }
+.cw-chip--soon { background: var(--cw-info-bg); color: var(--cw-info); border-color: currentColor; }
+.cw-chip--ok { background: var(--cw-ok-bg); color: var(--cw-ok); border-color: currentColor; }
+
+body.dark .cw-chip--due { color: #ffd9a0; }
+body.dark .cw-chip--soon { color: #bfdcff; }
+body.dark .cw-chip--ok { color: #a8e9c4; }
+
+/* ── 17.6) ملخص الموعد + كارت المعلومات في صفحة الحجز ───────────────────── */
+.cw-summary-card {
+  padding: 18px 20px;
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r);
+  background: var(--clinic-surface);
+  box-shadow: var(--cw-shadow-1);
+}
+
+.cw-summary-title { font-size: 1rem; font-weight: 800; margin: 0 0 12px; color: var(--clinic-primary); }
+
+.cw-summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+  border-block-end: 1px dashed var(--clinic-line);
+  font-size: 0.92rem;
+  color: var(--clinic-muted);
+}
+
+.cw-summary-row b { color: var(--clinic-ink); font-weight: 700; text-align: end; }
+.cw-summary-row--price { border-block-end: 0; font-size: 1rem; }
+.cw-summary-row--price b { color: var(--clinic-primary); font-size: 1.15rem; }
+.cw-summary-note { margin: 10px 0 0; font-size: 0.82rem; color: var(--clinic-muted); }
+
+.cw-info-card {
+  padding: 22px;
+  border-radius: var(--cw-r);
+  color: #fff;
+  background: linear-gradient(135deg, var(--dark-teal) 0%, #077a75 62%, #0a837c 100%);
+}
+
+.cw-info-card h2 { color: #fff; font-size: 1.15rem; }
+.cw-info-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.cw-info-list li { display: flex; gap: 12px; align-items: flex-start; }
+.cw-info-list i { color: #eafcf8; margin-top: 4px; }
+.cw-info-list strong { display: block; color: #fff; font-size: 0.98rem; margin-block-end: 3px; }
+.cw-info-list p { margin: 0; color: #eafcf8; font-size: 0.9rem; line-height: 1.8; }
+
+/* ── 17.7) تعديلات التباين (نصوص كانت قريبة من الخلفية) ─────────────────── */
+/* نص شفاف فوق الهيرو التيل: 75% كان 3.4:1 — بقى 95% */
+.react-page .dp-hero .opacity-75,
+.react-page .svc-hero .opacity-75,
+.react-page .rad-hero .opacity-75,
+.react-page .tc-hero .opacity-75,
+.react-page .ba-hero .opacity-75 { opacity: 0.95 !important; }
+
+.react-page .dp-hero .text-white,
+.react-page .svc-hero .text-white { color: #ffffff !important; }
+
+/* خطوط صغيرة رمادية: أغمق شوية في الفاتح وأفتح شوية في الدارك */
+.react-page small.text-muted,
+.react-page .form-text,
+.react-page .dp-review-count,
+.react-page .dp-hero .text-muted { color: var(--clinic-muted) !important; }
+
+body.dark .react-page small.text-muted,
+body.dark .react-page .form-text { color: #b7ccc5 !important; }
+
+/* البلاسهولدر في الدارك مكنش مقروء */
+body.dark .form-control::placeholder,
+body.dark .form-select::placeholder { color: #9fb6b0 !important; opacity: 1; }
+
+/* حقول الدارك: خلفية أوضح من الصفحة عشان الحقل يبان */
+body.dark .cw-form .form-control,
+body.dark .cw-form .form-select,
+body.dark .form-control,
+body.dark .form-select {
+  background: #1b3735;
+  border-color: var(--clinic-line-strong);
+  color: var(--clinic-ink);
+}
+
+body.dark .cw-form-section { background: #142c2b; }
+body.dark .cw-review { background: #1a3532; }
+body.dark .cw-reminder__icon { background: #1f3d3a; }
+body.dark .cw-stars__label { color: #48605c; }
+
+/* شارات bootstrap اللي لونها كان فاتح على فاتح */
+.react-page .badge.bg-white { color: var(--dark-teal) !important; }
+
+/* روابط داخل تنبيهات الدارك */
+body.dark .cw-alert a { color: #b0e8de; }
+
+/* ── 17.8) موبايل: الأزرار والكروت تاخد العرض ───────────────────────────── */
+@media (max-width: 575.98px) {
+  .cw-reminder { flex-direction: column; gap: 10px; }
+  .cw-reminder__icon { width: 38px; height: 38px; font-size: 1rem; }
+  .cw-reminder__actions .btn,
+  .cw-reminder__actions .dropdown { width: 100%; }
+  .cw-reminder__actions .dropdown .btn { width: 100%; }
+  .cw-reminder__retime-row input { max-width: none; width: 100%; }
+  .cw-stars__label { font-size: 1.9rem; }
+}
+
+/* ── 17.9) مودال نجاح الحجز: كان خلفية شبه شفافة ونص أبيض عليها ──────────── */
+/* الخلفية بقت تيل صريح فالنص الأبيض بقى مقروء، والكروت جواه سطح فاتح */
+.booking-success-modal {
+  background: linear-gradient(135deg, var(--dark-teal) 0%, #077a75 62%, #0a837c 100%) !important;
+  border: 1px solid rgb(255 255 255 / 22%) !important;
+  color: #fff !important;
+}
+
+.booking-success-modal .modal-body,
+.booking-success-modal h4,
+.booking-success-modal p,
+.booking-success-modal .opacity-90 { color: #fff !important; opacity: 1 !important; }
+
+.booking-success-modal .btn-light { background: #fff !important; color: var(--dark-teal) !important; font-weight: 700; }
+.booking-success-modal .btn-outline-light { color: #fff !important; border-color: rgb(255 255 255 / 75%) !important; font-weight: 700; }
+.booking-success-modal .btn-outline-light:hover { background: #fff !important; color: var(--dark-teal) !important; }
+
+.booking-success-modal .bk-partner,
+.booking-success-modal .bk-partner__name,
+.booking-success-modal .bk-partner__note,
+.booking-success-modal .bk-partner__addr,
+.booking-success-modal .bk-partners__title,
+.booking-success-modal .bk-partners__group h5 { color: var(--clinic-ink) !important; }
+
+.booking-success-modal .bk-partner__note,
+.booking-success-modal .bk-partner__addr { color: var(--clinic-muted) !important; }
+.booking-success-modal .bk-partners__title,
+.booking-success-modal .bk-partners__group h5 { color: #fff !important; }
+.booking-success-modal .bk-partner { background: #fff !important; border-color: rgb(255 255 255 / 55%) !important; }
+
+/* الحقول: حدود أوضح عشان تبان على أي خلفية */
+.cw-form .form-control,
+.cw-form .form-select,
+.react-page .form-control,
+.react-page .form-select { border-color: #a9c4bd; }
+
+body.dark .cw-form .form-control,
+body.dark .cw-form .form-select,
+body.dark .react-page .form-control,
+body.dark .react-page .form-select { border-color: #4c6d67; }
+
+/* ملاحظة صغيرة تحت العنوان: نفس لون النص الثانوي المقروء */
+.react-page .form-text,
+.cw-summary-note,
+.cw-page-sub { color: var(--clinic-muted); }
+
+/* ── 17.10) تصحيحات تباين مقاسة (WCAG) ─────────────────────────────────── */
+/* القياس كان بالأداة على الصفحات نفسها: أي نص أقل من 4.5:1 (أو 3:1 للكبير) اتصلّح هنا */
+
+/* 1) أزرار الدارك: التيل الفاتح كان 2.13:1 مع النص الأبيض */
+body.dark .btn-primary,
+body.dark .react-page .btn-primary,
+body.dark .badge.bg-primary,
+body.dark .react-page .badge.bg-primary,
+body.dark .ah-dr-btn,
+body.dark .react-page .ah-dr-btn {
+  background: #0d7d75 !important;
+  border-color: #0d7d75 !important;
+  color: #fff !important;
+}
+
+body.dark .btn-primary:hover,
+body.dark .react-page .btn-primary:hover { background: #0a6b64 !important; border-color: #0a6b64 !important; }
+
+/* 2) زر "احجز موعدًا" في النافبار: كان 2.05:1 عند آخر التدرّج */
+.ah-booking-btn {
+  background: linear-gradient(135deg, #075b59, #087f79) !important;
+  color: #fff !important;
+}
+
+/* 3) الهيرو: آخر التدرّج بقى أغمق، ونصوص الهيرو الصغيرة بقت أوضح */
+.react-page .svc-hero,
+.react-page .dp-hero,
+.react-page .tc-hero,
+.react-page .rad-hero { background: linear-gradient(135deg, var(--dark-teal) 0%, #077a75 62%, #077a75 100%) !important; }
+
+.react-page .dp-hero .dp-rating-value { color: #fff !important; }
+.react-page .dp-hero .dp-review-count { color: #eafcf8 !important; opacity: 1 !important; }
+.react-page .dp-hero a:not(.btn),
+.react-page .svc-hero a:not(.btn) { color: #eafcf8 !important; }
+.react-page .dp-hero .dp-stat-card p,
+.react-page .dp-hero .dp-stat-card h4 { color: #fff !important; }
+.react-page .dp-hero .dp-clinic-badge { background: rgb(255 255 255 / 18%) !important; color: #fff !important; }
+
+/* 4) سايدبار الملف الشخصي: كان بينتهي بلون فاتح جدًا والنص عليه 3.8:1 */
+.profile-dashboard .sidebar {
+  background: linear-gradient(165deg, var(--dark-teal) 0%, #077a75 100%) !important;
+}
+
+.profile-dashboard .sidebar,
+.profile-dashboard .sidebar * { color: #fff !important; }
+.profile-dashboard .sidebar .menu-item span { color: rgb(255 255 255 / 96%) !important; }
+.profile-dashboard .sidebar .menu-item.active,
+.profile-dashboard .sidebar .menu-item:hover { background: rgb(255 255 255 / 16%) !important; }
+
+/* 5) كارت المعلومات في صفحة الحجز: نفس المعالجة */
+.cw-info-card { background: linear-gradient(135deg, var(--dark-teal) 0%, #077a75 100%); }
+
+/* ── 17.11) آخر تصحيحات التباين بعد القياس التاني ───────────────────────── */
+/* زر النافبار في الدارك كان على تيل فاتح (2.05:1) */
+body.dark .dc-nav__book {
+  background: #0d7d75 !important;
+  border-color: #0d7d75 !important;
+  color: #fff !important;
+}
+
+body.dark .dc-nav__book:hover { background: #0a6b64 !important; border-color: #0a6b64 !important; }
+
+/* الهيرو: آخر نقطة في التدرّج كانت 4.2:1 — بقت 4.9:1 */
+.react-page .svc-hero,
+.react-page .dp-hero,
+.react-page .tc-hero,
+.react-page .rad-hero,
+.cw-info-card { background: linear-gradient(135deg, var(--dark-teal) 0%, #07706b 62%, #07706b 100%) !important; }
+
+.react-page .dp-hero-spec { color: #f0fbf9 !important; }
+
+body.dark .react-page .dp-hero-spec { color: #f0fbf9 !important; }
+body.dark .react-page .dp-hero p,
+body.dark .react-page .dp-hero .dp-review-count { color: #eafcf8 !important; }
+.booking-success-modal .bk-partner__note,
+.booking-success-modal .bk-partner__addr { color: #2f4a45 !important; }
+
+/* ============================================================================
+   18) كارت «قيّم زيارتك» بعد ما الحضور يتأكد بالـ QR
+       الكارت جوه محتوى الصفحة نفسه (مش عايم فوقها) عشان مايغطيش أي زرار
+       أو حقل في أي عرض شاشة. نفس ألوان النظام، فاتح ودارك، عربي وإنجليزي.
+   ========================================================================= */
+.cw-rate-prompt-wrap {
+  max-width: var(--cw-container);
+  margin: 18px auto 0;
+  padding-inline: 16px;
+}
+
+.cw-rate-prompt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--clinic-line);
+  border-inline-start: 4px solid var(--clinic-primary);
+  border-radius: var(--cw-r);
+  background: var(--clinic-surface);
+  color: var(--clinic-ink);
+  box-shadow: var(--cw-shadow-1);
+  font-family: var(--cw-font);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  animation: cwRateIn 0.28s ease;
+}
+
+@keyframes cwRateIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-rate-prompt { animation: none; }
+}
+
+.cw-rate-prompt--fresh {
+  border-inline-start-color: var(--cw-ok);
+  box-shadow: var(--cw-shadow-2);
+}
+
+.cw-rate-prompt__icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--cw-r-pill);
+  background: var(--cw-warn-bg);
+  color: var(--cw-star);
+  font-size: 1rem;
+}
+
+.cw-rate-prompt__body { flex: 1 1 320px; min-width: 0; }
+
+.cw-rate-prompt__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 1px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cw-ok);
+}
+
+.cw-rate-prompt__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--clinic-ink);
+}
+
+.cw-rate-prompt__text { margin: 2px 0 0; color: var(--clinic-muted); }
+.cw-rate-prompt__text bdi { color: var(--clinic-ink); font-weight: 700; }
+
+.cw-rate-prompt__stars {
+  flex: 0 0 auto;
+  color: var(--cw-star);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+
+.cw-rate-prompt__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  flex-wrap: wrap;
+}
+
+.cw-rate-prompt__primary {
+  padding: 9px 20px;
+  border: 0;
+  border-radius: var(--cw-r-pill);
+  background: var(--clinic-primary);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cw-rate-prompt__primary:hover,
+.cw-rate-prompt__primary:focus { background: var(--dark-teal); color: #fff; text-decoration: none; }
+
+.cw-rate-prompt__later {
+  padding: 9px 16px;
+  border: 1px solid var(--clinic-line-strong);
+  border-radius: var(--cw-r-pill);
+  background: transparent;
+  color: var(--clinic-ink);
+  font-weight: 600;
+}
+
+.cw-rate-prompt__later:hover { background: var(--clinic-tint); color: var(--clinic-ink); }
+
+.cw-rate-prompt__close {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--cw-r-pill);
+  background: transparent;
+  color: var(--clinic-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cw-rate-prompt__close:hover { background: var(--clinic-tint); color: var(--clinic-ink); }
+.cw-rate-prompt__close:focus-visible { outline: 2px solid var(--clinic-primary); outline-offset: 2px; }
+
+body.dark .cw-rate-prompt { border-color: var(--clinic-line-strong); }
+body.dark .cw-rate-prompt__primary { background: #0d7d75; }
+body.dark .cw-rate-prompt__primary:hover { background: #0a6b64; }
+
+@media (max-width: 767.98px) {
+  .cw-rate-prompt-wrap { margin-top: 12px; padding-inline: 12px; }
+  .cw-rate-prompt { align-items: flex-start; gap: 10px; padding: 12px 14px; }
+  .cw-rate-prompt__stars { display: none; }
+  .cw-rate-prompt__actions { width: 100%; margin-inline-start: 0; }
+  .cw-rate-prompt__actions .btn { flex: 1 1 auto; text-align: center; }
+  .cw-rate-prompt__close { margin-inline-start: auto; }
+}
+
+/* زرار «قيّم زيارتك» جوه كارت الحجز اللي حضَر */
+.bk-rate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: var(--cw-r-pill);
+  background: var(--clinic-primary);
+  color: #fff !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bk-rate-link:hover { background: var(--dark-teal); color: #fff !important; }
+body.dark .bk-rate-link { background: #0d7d75; }
+
+/* ============================================================================
+   18) الفورمات واللوحة اللي جانبها + التنبيهات العائمة
+   ----------------------------------------------------------------------------
+   القاعدة: كل الفورمات في الموقع بنفس الحقول والمسافات، والفورم بيمشي في
+   عمود مريح (مش مبطوط)، واللوحة اللي جنبه بتقرا ككارت واحد. كل الخصائص
+   منطقية (inline-start/end) فالشكل بيتبع اتجاه الصفحة في العربي والإنجليزي.
+   ========================================================================= */
+
+/* ── 18.1) الحقول: أي فورم في الموقع بنفس الشكل ─────────────────────────── */
+.react-page form .form-control,
+.react-page form .form-select,
+.react-page .cw-input {
+  min-height: var(--cw-control-h);
+  border: 1.5px solid var(--clinic-line-strong);
+  border-radius: var(--cw-r-sm);
+  background-color: var(--clinic-surface);
+  color: var(--clinic-ink);
+  font-size: 0.98rem;
+  padding: 10px 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.react-page form .form-control:focus,
+.react-page form .form-select:focus,
+.react-page .cw-input:focus {
+  border-color: var(--clinic-primary);
+  box-shadow: var(--cw-focus);
+  outline: none;
+}
+
+.react-page form .form-control::placeholder { color: var(--clinic-muted); opacity: 0.9; }
+.react-page form textarea.form-control { min-height: 104px; resize: vertical; line-height: 1.8; }
+.react-page form .form-label { margin-block-end: 6px; font-size: 0.92rem; font-weight: 700; color: var(--clinic-ink); }
+.react-page form .form-text { color: var(--clinic-muted); font-size: 0.85rem; line-height: 1.7; }
+
+/* التشيك بوكس: بوتستراب بيحطّه على الشمال دايماً، فبنخليه يتبع اتجاه الصفحة */
+.react-page .form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 0;
+  padding: 0;
+  margin-block-end: 0;
+}
+
+.react-page .form-check .form-check-input {
+  float: none;
+  flex: 0 0 auto;
+  margin: 3px 0 0;
+}
+
+.react-page form .form-check-label { font-size: 0.9rem; line-height: 1.7; color: var(--clinic-ink); }
+.react-page form .form-check-input:checked {
+  background-color: var(--clinic-primary);
+  border-color: var(--clinic-primary);
+}
+.react-page form .form-check-input:focus { border-color: var(--clinic-primary); box-shadow: var(--cw-focus); }
+
+/* حقول الملفات: زرار واضح جنب اسم الملف بدل الشكل الافتراضي المزنوق */
+.react-page form input[type="file"].form-control {
+  padding: 7px 10px;
+  line-height: 1.7;
+  color: var(--clinic-muted);
+}
+
+.react-page form input[type="file"].form-control::file-selector-button {
+  margin-inline-end: 10px;
+  padding: 7px 14px;
+  border: 1px solid var(--clinic-line-strong);
+  border-radius: var(--cw-r-xs);
+  background: var(--clinic-tint);
+  color: var(--clinic-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.react-page form input[type="file"].form-control::file-selector-button:hover { background: var(--clinic-line); }
+
+/* ── 18.2) كارت الفورم: عمود مريح بعنوان واضح ────────────────────────────── */
+.cw-form-card {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r-lg);
+  background: var(--clinic-surface);
+  box-shadow: var(--cw-shadow-1);
+}
+
+.cw-form-head { margin-block-end: 22px; }
+
+.cw-form-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--cw-r-pill);
+  background: var(--clinic-tint);
+  color: var(--clinic-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.cw-form-title {
+  margin: 12px 0 6px;
+  font-size: clamp(1.28rem, 1.05rem + 0.8vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--clinic-ink);
+}
+
+.cw-form-sub { margin: 0; color: var(--clinic-muted); font-size: 0.95rem; line-height: 1.85; max-width: 62ch; }
+
+/* ── 18.3) أقسام الفورم ──────────────────────────────────────────────────── */
+.cw-form .cw-form-section,
+.cw-form-section {
+  padding: 16px 16px 2px;
+  border: 1px solid var(--clinic-line);
+  border-radius: var(--cw-r);
+  background: var(--clinic-surface);
+}
+
+.cw-form-section + .cw-form-section { margin-block-start: 16px; }
+
+.cw-form-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 0;
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--clinic-primary);
+}
+
+.cw-form-legend i { font-size: 0.95rem; }
+
+/* صف جوه قسم: عمودين مريحين على الديسكتوب وعمود واحد على الموبايل */
+.cw-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.cw-form-row > .cw-field { min-width: 0; }
+@media (max-width: 575.98px) { .cw-form-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── 18.4) اختيار نوع الحساب: كروت بدل قايمة منسدلة ─────────────────────── */
+.cw-role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 767.98px) { .cw-role-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.cw-role {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--clinic-line-strong);
+  border-radius: var(--cw-r);
+  background: var(--clinic-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cw-role input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.cw-role__icon {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--clinic-tint);
+  color: var(--clinic-primary);
+  font-size: 1rem;
+}
+
+.cw-role__title { display: block; font-size: 0.92rem; font-weight: 800; color: var(--clinic-ink); }
+.cw-role__desc { display: block; margin-block-start: 2px; font-size: 0.79rem; line-height: 1.6; color: var(--clinic-muted); }
+
+.cw-role:hover { border-color: var(--clinic-primary); }
+
+.cw-role.is-active,
+.cw-role:has(input:checked) {
+  border-color: var(--clinic-primary);
+  background: var(--clinic-tint);
+  box-shadow: var(--cw-focus);
+}
+
+.cw-role.is-active .cw-role__icon,
+.cw-role:has(input:checked) .cw-role__icon { background: var(--clinic-primary); color: #fff; }
+
+.cw-role:has(input:focus-visible) { box-shadow: var(--cw-focus); }
+
+/* ── 18.5) اللوحة اللي جانب الفورم ──────────────────────────────────────── */
+.cw-side-panel { display: flex; flex-direction: column; gap: 16px; }
+
+.cw-panel {
+  padding: clamp(20px, 2.6vw, 30px);
+  border-radius: var(--cw-r-lg);
+  color: #fff;
+  background: linear-gradient(140deg, var(--dark-teal) 0%, #087f79 62%, #0a837c 100%);
+  box-shadow: var(--cw-shadow-2);
+}
+
+.cw-panel__icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin-block-end: 14px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 16%);
+  font-size: 1.15rem;
+}
+
+.cw-panel h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.32rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.cw-panel p { margin: 0; color: #eafcf8; font-size: 0.93rem; line-height: 1.9; }
+
+.cw-panel__list { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.cw-panel__list li { display: flex; align-items: flex-start; gap: 12px; }
+.cw-panel__list i { margin-block-start: 4px; color: #d8f6ef; }
+.cw-panel__list strong { display: block; color: #fff; font-size: 0.95rem; font-weight: 700; margin-block-end: 2px; }
+.cw-panel__list span { color: #eafcf8; font-size: 0.88rem; line-height: 1.75; }
+
+.cw-panel__note {
+  margin-block-start: 18px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid rgb(255 255 255 / 28%);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: #eafcf8;
+}
+
+.cw-panel--soft {
+  background: var(--clinic-surface);
+  color: var(--clinic-ink);
+  border: 1px solid var(--clinic-line);
+  box-shadow: var(--cw-shadow-1);
+}
+
+.cw-panel--soft h2 { color: var(--clinic-ink); }
+.cw-panel--soft p,
+.cw-panel--soft .cw-panel__list span { color: var(--clinic-muted); }
+.cw-panel--soft .cw-panel__list strong { color: var(--clinic-ink); }
+.cw-panel--soft .cw-panel__list i { color: var(--clinic-primary); }
+.cw-panel--soft .cw-panel__icon { background: var(--clinic-tint); color: var(--clinic-primary); }
+.cw-panel--soft .cw-panel__note { border-block-start-color: var(--clinic-line); color: var(--clinic-muted); }
+
+@media (min-width: 992px) {
+  .cw-side-panel--sticky { position: sticky; top: 96px; }
+}
+
+/* ── 18.6) شبكة صفحة (فورم + لوحة) ──────────────────────────────────────── */
+.cw-split { padding-block: clamp(20px, 3.4vw, 48px); }
+
+.cw-split__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(18px, 2.6vw, 34px);
+  align-items: start;
+}
+
+.cw-split__full { grid-column: 1 / -1; }
+
+@media (max-width: 991.98px) {
+  .cw-split__grid { grid-template-columns: minmax(0, 1fr); }
+  .cw-split__side { order: 2; }
+}
+
+/* ── 18.7) التنبيه العائم (توست): بيتبع اتجاه الصفحة ─────────────────────── */
+.custom-alert {
+  position: fixed;
+  inset-block-start: 20px;
+  inset-inline-end: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 280px;
+  max-width: min(460px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid var(--clinic-line);
+  border-inline-start: 4px solid var(--clinic-primary);
+  border-radius: var(--cw-r-sm);
+  background: var(--clinic-surface);
+  color: var(--clinic-ink);
+  box-shadow: var(--cw-shadow-2);
+  font-size: 0.93rem;
+  line-height: 1.75;
+  text-align: start;
+  direction: inherit;
+  unicode-bidi: isolate;
+  animation: cw-toast-in 0.28s ease-out;
+}
+
+.custom-alert.success { background: var(--cw-ok-bg); border-inline-start-color: var(--cw-ok); }
+.custom-alert.error { background: var(--cw-danger-bg); border-inline-start-color: var(--cw-danger); }
+.custom-alert.warning { background: var(--cw-warn-bg); border-inline-start-color: var(--cw-warn); }
+.custom-alert.info { background: var(--cw-info-bg); border-inline-start-color: var(--cw-info); }
+
+.custom-alert .alert-icon { flex: 0 0 auto; margin-block-start: 3px; font-size: 1.05rem; color: var(--clinic-primary); }
+.custom-alert.success .alert-icon { color: var(--cw-ok); }
+.custom-alert.error .alert-icon { color: var(--cw-danger); }
+.custom-alert.warning .alert-icon { color: var(--cw-warn); }
+.custom-alert.info .alert-icon { color: var(--cw-info); }
+
+.custom-alert .alert-close {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.custom-alert .alert-close:hover { opacity: 1; }
+
+@keyframes cw-toast-in {
+  from { transform: translateX(16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+[dir="rtl"] .custom-alert { animation-name: cw-toast-in-rtl; }
+
+@keyframes cw-toast-in-rtl {
+  from { transform: translateX(-16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-alert { animation: none; }
+}

@@ -1,0 +1,299 @@
+/* Patient booking cards (profile > My Bookings) */
+
+.bk-card {
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1rem;
+    overflow: visible;
+}
+
+.bk-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+}
+
+.bk-card__title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.bk-card__clinic {
+    color: var(--clinic-muted, #5f7a77);
+    font-size: 0.9rem;
+}
+
+.bk-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.bk-badge {
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: var(--extra-light-teal, #dff3ee);
+    color: var(--dark-teal, #075b59);
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+body.dark .bk-badge {
+    background: rgba(101, 197, 183, 0.18);
+    color: #a8e9e6;
+}
+
+.bk-menu-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--clinic-line, #d8ebea);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+}
+
+.bk-menu-btn:hover,
+.bk-menu-btn:focus-visible {
+    background: var(--extra-light-teal, #dff3ee);
+    color: var(--dark-teal, #075b59);
+}
+
+body.dark .bk-menu-btn:hover,
+body.dark .bk-menu-btn:focus-visible {
+    background: rgba(101, 197, 183, 0.18);
+    color: #fff;
+}
+
+.bk-card .dropdown-menu {
+    min-width: 9rem;
+    border-radius: 8px;
+}
+
+.bk-card .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.bk-card__grid {
+    display: grid;
+    gap: 0.75rem 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    min-width: 0;
+}
+
+/* Keep every field predictable, even when a browser applies inline formatting. */
+.bk-card__grid > div {
+    min-width: 0;
+}
+
+.bk-card .bk-field__label,
+.bk-card .bk-field__value {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.bk-card .bk-field__value,
+.bk-card .bk-field__value bdi {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.bk-field__label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--clinic-muted, #5f7a77);
+}
+
+.bk-card .bk-field__value {
+    display: block;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    color: var(--clinic-ink, #173b3a) !important;
+}
+
+.bk-card__notes {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--clinic-line, #d8ebea);
+}
+
+body.dark .bk-card .bk-field__value {
+    color: #e8f5f2 !important;
+}
+
+body.dark .bk-card .bk-field__label {
+    color: #9fc4bf;
+}
+
+
+/* QR code block inside the booking card */
+
+.bk-card__qr {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--clinic-line, #d8ebea);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+}
+
+.bk-qr-state {
+    display: block;
+    padding: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--clinic-muted, #5f7a77);
+}
+
+.bk-qr-code {
+    font-family: monospace;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: var(--clinic-ink, #173b3a);
+    overflow-wrap: anywhere;
+}
+
+.bk-qr-hint {
+    color: var(--clinic-muted, #5f7a77);
+}
+
+.bk-checked {
+    color: var(--dark-teal, #075b59);
+    font-weight: 700;
+}
+
+body.dark .bk-qr-code,
+body.dark .bk-checked {
+    color: #a8e9e6;
+}
+
+body.dark .bk-qr-hint {
+    color: #9fc4bf;
+}
+/* ── روابط كارت الحجز: أوبر + مكان الصيدلية + مكان المعمل ───────── */
+
+.bk-card__links {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--clinic-line, #d8ebea);
+}
+
+.bk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bk-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    border: 1px solid rgba(8, 127, 121, 0.3);
+    background: #f2fbf9;
+    color: var(--primary-teal, #087f79);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.bk-link:hover {
+    background: var(--primary-teal, #087f79);
+    color: #fff;
+    text-decoration: none;
+}
+
+.bk-link:focus-visible {
+    outline: 2px solid var(--primary-teal, #087f79);
+    outline-offset: 2px;
+}
+
+.bk-link .bi {
+    flex-shrink: 0;
+}
+
+.bk-link__text {
+    min-width: 0;
+}
+
+body.dark .bk-card__links {
+    border-top-color: rgba(101, 197, 183, 0.28);
+}
+
+body.dark .bk-link {
+    background: rgba(101, 197, 183, 0.12);
+    border-color: rgba(101, 197, 183, 0.4);
+    color: #a8e9e6;
+}
+
+body.dark .bk-link:hover {
+    background: var(--primary-teal, #087f79);
+    color: #fff;
+}
+
+/* نسخة فوق الخلفية الغامقة (مودال «تم الحجز») */
+.bk-links--on-dark .bk-link {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #fff;
+}
+
+.bk-links--on-dark .bk-link:hover {
+    background: #fff;
+    color: var(--dark-teal, #075b59);
+}
+
+.bk-links--on-dark .bk-link:focus-visible {
+    outline-color: #fff;
+}
+
+@media (max-width: 575.98px) {
+    .bk-card {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .bk-card__grid {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bk-card__notes,
+    .bk-card__links,
+    .bk-card__qr {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .bk-card__links .bk-links {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bk-links {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .bk-link {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+

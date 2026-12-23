@@ -1,0 +1,293 @@
+/* ألوان النافبار: متعرفة هنا عشان style.css مفيهوش --clinic-* */
+
+.dc-header {
+    --clinic-ink: #173b3a;
+    --clinic-primary: #0f7e78;
+    --clinic-muted: #3F5A5F;
+    --clinic-surface: #ffffff;
+    --clinic-line: #cfe6e5;
+}
+
+body.dark .dc-header {
+    --clinic-ink: #e7fefc;
+    --clinic-primary: #65c5b7;
+    --clinic-muted: #b8dad8;
+    --clinic-surface: #112221;
+    --clinic-line: #2C3E45;
+}
+
+
+/* style.css فيه span { color: #89dcd8 } عامة، بنلغيها جوه النافبار */
+
+.dc-header span {
+    color: inherit;
+}
+
+
+/* style.css فيه button { border: none !important } فبنرجّع حدود الأزرار */
+
+.dc-header .dc-nav__icon-button,
+.dc-header .dc-nav__menu-button {
+    border: 1px solid var(--clinic-line) !important;
+}
+
+.dc-header .dc-nav__link {
+    border: 0 !important;
+}
+
+.dc-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1050;
+    background: color-mix(in srgb, var(--clinic-surface) 94%, transparent);
+    border-bottom: 1px solid var(--clinic-line);
+    backdrop-filter: blur(14px);
+}
+
+
+/* الجانبين متساويين عشان اللينكات تبقى في نص الشاشة فعلًا */
+
+.dc-nav {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    align-items: center;
+    gap: clamp(14px, 2vw, 32px);
+    width: min(100%, 1500px);
+    min-height: 74px;
+    margin-inline: auto;
+    padding: 10px clamp(16px, 3vw, 40px);
+    color: var(--clinic-ink);
+}
+
+.dc-nav__brand,
+.dc-nav__primary,
+.dc-nav__actions,
+.dc-nav__link,
+.dc-nav__book {
+    display: flex;
+    align-items: center;
+}
+
+.dc-nav__brand {
+    justify-self: start;
+    gap: 10px;
+    color: var(--clinic-ink);
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+/* specificity أعلى عشان يغلب أي CSS عام (Bootstrap مثلًا) بيغيّر لون الـ a */
+
+.dc-header .dc-nav__brand {
+    color: var(--clinic-ink);
+}
+
+.dc-header .dc-nav__brand:hover {
+    color: var(--clinic-primary);
+}
+
+.dc-nav__brand-icon {
+    display: grid;
+    width: 38px;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--extra-light-teal);
+    color: var(--clinic-primary);
+    font-size: 17px;
+}
+
+.dc-nav__primary {
+    justify-content: center;
+    gap: clamp(4px, 1vw, 16px);
+}
+
+
+/* لون أغمق للينكات عشان التباين */
+
+.dc-nav__link {
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--clinic-ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: start;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dc-nav__link:hover,
+.dc-nav__link.is-active {
+    background: var(--teal-white);
+    color: var(--clinic-primary);
+}
+
+.dc-nav__link.is-active {
+    font-weight: 700;
+}
+
+.dc-nav__actions {
+    justify-self: end;
+    gap: 8px;
+}
+
+.dc-nav__icon-button,
+.dc-nav__menu-button {
+    display: inline-flex;
+    min-width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 9px;
+    border: 1px solid var(--clinic-line);
+    border-radius: 7px;
+    background: var(--clinic-surface);
+    color: var(--clinic-ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.dc-nav__icon-button:hover,
+.dc-nav__menu-button:hover {
+    border-color: var(--clinic-primary);
+    color: var(--clinic-primary);
+}
+
+.dc-nav__language span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dc-nav__book {
+    min-height: 40px;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 15px;
+    border: 1px solid var(--clinic-primary);
+    border-radius: 7px;
+    background: var(--clinic-primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dc-nav__book:hover {
+    background: var(--dark-teal);
+    border-color: var(--dark-teal);
+    color: #fff;
+}
+
+.dc-nav__menu-button {
+    display: inline-flex;
+    font-size: 17px;
+}
+
+.dc-nav__menu-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dc-nav__menu {
+    position: absolute;
+    inset-block-start: calc(100% - 1px);
+    inset-inline-end: clamp(16px, 3vw, 40px);
+    display: none;
+    width: min(370px, calc(100vw - 32px));
+    max-height: min(75vh, 680px);
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--clinic-line);
+    border-radius: 0 0 10px 10px;
+    background: var(--clinic-surface);
+    box-shadow: 0 18px 40px rgb(23 59 58 / 14%);
+}
+
+.dc-nav__menu.is-open {
+    display: grid;
+    gap: 8px;
+}
+
+.dc-nav__menu-section,
+.dc-nav__menu-account {
+    display: grid;
+    gap: 3px;
+}
+
+.dc-nav__menu-account {
+    padding-block-start: 8px;
+    border-block-start: 1px solid var(--clinic-line);
+}
+
+.dc-nav__user-name {
+    padding: 8px 10px 2px;
+    color: var(--clinic-ink);
+    font-weight: 700;
+}
+
+.dc-nav__logout {
+    width: 100%;
+}
+
+.dc-nav__mobile-primary {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    .dc-nav {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .dc-nav__primary {
+        display: none;
+    }
+    .dc-nav__mobile-primary {
+        display: grid;
+    }
+    /* على الشاشات الأصغر نخلي الهامبرجر أيقونة بس */
+    .dc-nav__menu-label {
+        display: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .dc-nav {
+        min-height: 64px;
+        padding-inline: 12px;
+    }
+    .dc-nav__brand {
+        gap: 7px;
+        font-size: 15px;
+    }
+    .dc-nav__brand-icon {
+        width: 34px;
+    }
+    .dc-nav__actions {
+        gap: 5px;
+    }
+    .dc-nav__icon-button,
+    .dc-nav__menu-button {
+        min-width: 36px;
+        height: 36px;
+        padding-inline: 7px;
+    }
+    .dc-nav__language span,
+    .dc-nav__book span {
+        display: none;
+    }
+    .dc-nav__book {
+        width: 36px;
+        min-height: 36px;
+        padding: 0;
+    }
+}
