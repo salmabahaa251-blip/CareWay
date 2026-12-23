@@ -6,7 +6,7 @@ const fs = require('fs');
 const multer = require('multer');
 
 const CERT_DIR = path.join(__dirname, '..', 'private', 'certificates');
-fs.mkdirSync(CERT_DIR, { recursive: true });
+try { fs.mkdirSync(CERT_DIR, { recursive: true }); } catch (e) {}
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, CERT_DIR),

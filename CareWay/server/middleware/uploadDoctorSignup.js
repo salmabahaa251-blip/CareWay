@@ -7,7 +7,7 @@ const multer = require('multer');
 const { CERT_DIR } = require('./uploadCertificates');
 
 const IMG_DIR = path.join(__dirname, '..', 'uploads');
-fs.mkdirSync(IMG_DIR, { recursive: true });
+try { fs.mkdirSync(IMG_DIR, { recursive: true }); } catch (e) {}
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, file.fieldname === 'image' ? IMG_DIR : CERT_DIR),
